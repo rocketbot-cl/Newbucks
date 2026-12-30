@@ -1,0 +1,1671 @@
+{
+	"author": "Rocketbot",
+	"description": "Manage electronic invoices, suppliers and payments, and sync with the DIAN from Newbucks.",
+	"description_lang": {
+		"es": "Gestiona facturas electrónicas, proveedores y pagos, y sincronizá con la DIAN desde Newbucks.",
+		"en": "Manage electronic invoices, suppliers and payments, and sync with the DIAN from Newbucks.",
+		"pr": "Gerencie faturas eletrônicas, fornecedores e pagamentos, e sincronize com a DIAN a partir do Newbucks."
+	},
+	"disclaimer": "THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY APPLICABLE LAW. EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT HOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM “AS IS” WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE PROGRAM IS WITH YOU. SHOULD THE PROGRAM PROVE DEFECTIVE, YOU ASSUME THE COST OF ALL NECESSARY SERVICING, REPAIR OR CORRECTION.",
+	"version": "1.0.0",
+	"license": "MIT",
+	"homepage": "http://rocketbot.com/",
+	"linux": true,
+	"windows": true,
+	"mac": true,
+	"docker": true,
+	"dependencies": {},
+	"type": "module",
+	"name": "Newbucks",
+	"title": {
+		"es": "Newbucks",
+		"en": "Newbucks",
+		"pr": "Newbucks"
+	},
+	"icon": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJMYXllcl8xIiBkYXRhLW5hbWU9IkxheWVyIDEiIHZpZXdCb3g9IjI2MCAyMjAgNjUwIDYxMCI+CiAgPGc+CiAgICA8cGF0aCBmaWxsPSIjMzNjYjY2IiBkPSJNMjk4Ljc1LDUzNS45MmwtLjAyLDcyLjY1YzAsMi40OSwxLjMzLDQuNzksMy40OSw2LjA0bDYyLjkxLDM2LjMyYzIuMzIsMS4zNCw1LjIzLS4zNCw1LjIzLTMuMDJ2LTcyLjY1YzAtMi40OS0xLjMzLTQuNzktMy40OS02LjA0bC02Mi45LTM2LjMyYy0yLjMyLTEuMzQtNS4yMy4zMy01LjIzLDMuMDJaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjMzNjYjY2IiBkPSJNODAwLjEsNDExLjg3bC0uMDIsNzIuNjVjMCwyLjQ5LDEuMzMsNC43OSwzLjQ5LDYuMDRsNjIuOTEsMzYuMzJjMi4zMiwxLjM0LDUuMjMtLjM0LDUuMjMtMy4wMnYtNzIuNjVjMC0yLjQ5LTEuMzMtNC43OS0zLjQ5LTYuMDRsLTYyLjktMzYuMzJjLTIuMzItMS4zNC01LjIzLjMzLTUuMjMsMy4wMloiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiMzM2NiNjYiIGQ9Ik0yOTguNzUsNDg0LjI0di03OS43N2MwLTI0LjkxLDEzLjI5LTQ3LjkzLDM0Ljg3LTYwLjM5bDE0NS4xNC04My43OWMyMS41Ny0xMi40NSw0OC4xNS0xMi40NSw2OS43MywwbDExMS4zMyw2NC4yN2MzMC41MiwxNy42MiwzMC41Miw2MS42OCwwLDc5LjNsLTEyOC43Niw3NC4zNGMtMTAuNzksNi4yMy0xNy40MywxNy43NC0xNy40MywzMC4xOXYxODIuNjljMCwyMC4xMy0yMS43OSwzMi43MS0zOS4yMiwyMi42NGgwYy0yMC4wNC0xMS41Ny0zMi4zOS0zMi45Ni0zMi4zOS01Ni4xdi0xNzAuNDVjLS4wMS0yNC45MiwxMy4yOC00Ny45NCwzNC44Ni02MC4zOWw5NS4zMS01NS4wMmM1LjgxLTMuMzUsNS44MS0xMS43NCwwLTE1LjFsLTQ5Ljg0LTI4Ljc3Yy01LjM5LTMuMTEtMTIuMDQtMy4xMS0xNy40MywwbC0xMTcuMTEsNjcuNmMtMTAuNzksNi4yMy0xNy40NCwxNy43NC0xNy40MywzMC4ydjk3LjljLjAxLDIuNjgtMi44OSw0LjM2LTUuMjIsMy4wMmwtNjIuOTEtMzYuMzNjLTIuMTYtMS4yNS0zLjQ5LTMuNTUtMy40OS02LjA0WiI+PC9wYXRoPgogICAgPHBhdGggZmlsbD0iIzMzY2I2NiIgZD0iTTg2OC4yMyw1NjguOTljMi4xNiwxLjI1LDMuNDksMy41NSwzLjQ5LDYuMDR2NzkuNzdjMCwyNC45MS0xMy4yOCw0Ny45NC0zNC44Niw2MC40bC0xNDUuMTQsODMuNzhjLTIxLjU2LDEyLjQ2LTQ4LjE1LDEyLjQ2LTY5LjczLDBsLTgzLjI5LTQ4LjA4Yy0xLjUyLS44OC0xLjc2LTIuOTctLjQ4LTQuMTYsMTQuNzgtMTMuNzEsMjQuMDMtMzMuMjgsMjQuMDMtNTQuOTZ2LTYyLjExYzAtMi40OSwxLjMzLTQuNzksMy40OS02LjA0bDczLjY5LTQyLjU0YzEwLjc5LTYuMjIsMTcuNDMtMTcuNzMsMTcuNDMtMzAuMTl2LTg0LjM2YzAtMi40OSwxLjMzLTQuNzksMy40OS02LjA0bDIzLjY5LTEzLjY4YzE5LjI4LTExLjEyLDMzLjQ5LTI3Ljk3LDQxLjA3LTQ3LjgxLjY5LTEuODEsMy4zNi0xLjMyLDMuMzYuNjF2Mi4wM3MuMDIsMTcwLjQ1LjAyLDE3MC40NWMwLDI0LjkxLTEzLjI4LDQ3Ljk0LTM0Ljg2LDYwLjRsLTk1LjMyLDU1LjAyYy01LjgxLDMuMzUtNS44MSwxMS43MywwLDE1LjFsNDkuODQsMjguNzZjNS40LDMuMTIsMTIuMDUsMy4xMiwxNy40MywwbDExNy4xMS02Ny42YzEwLjc5LTYuMjIsMTcuNDMtMTcuNzMsMTcuNDMtMzAuMTlsLS4wMi05Ny45MWMwLTIuNjgsMi45MS00LjM2LDUuMjMtMy4wMmw2Mi45MSwzNi4zM1oiPjwvcGF0aD4KICA8L2c+Cjwvc3ZnPgo=",
+	"children": [
+		{
+			"title": {
+				"es": "Conectar a Newbucks",
+				"en": "Connect to Newbucks",
+				"pr": "Conectar ao Newbucks"
+			},
+			"description": {
+				"es": "Este comando te permite conectarte a Newbucks indicando tu API Key y User ID.",
+				"en": "This command allows you to connect to Newbucks by indicating your API Key and User ID.",
+				"pr": "Este comando permite que você se conecte ao Newbucks indicando sua API Key e User ID."
+			},
+			"form": {
+				"css": "modal-lg",
+				"inputs": [
+					
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "nb_...",
+							"en": "nb_...",
+							"pr": "nb_..."
+						},
+						"title": {
+							"es": "API Key de Newbucks",
+							"en": "Newbucks API Key",
+							"pr": "API Key do Newbucks"
+						},
+						"description": {
+							"es": "Clave de API de Newbucks utilizada para la conexión.",
+							"en": "Newbucks API key used for the connection.",
+							"pr": "Chave de API do Newbucks usada para a conexão."
+						},
+						"id": "api_key",
+						"css": "col-md-6"
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "00000000-0000-4000-a000-000000000000",
+							"en": "00000000-0000-4000-a000-000000000000",
+							"pr": "00000000-0000-4000-a000-000000000000"
+						},
+						"title": {
+							"es": "User ID",
+							"en": "User ID",
+							"pr": "User ID"
+						},
+						"description": {
+							"es": "ID del usuario en Newbucks.",
+							"en": "Newbucks User ID.",
+							"pr": "ID do usuário no Newbucks."
+						},
+						"id": "user_id",
+						"css": "col-md-6"
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "30",
+							"en": "30",
+							"pr": "30"
+						},
+						"title": {
+							"es": "Tiempo para conectar (seg):",
+							"en": "Connection timeout (sec):",
+							"pr": "Tempo para conectar (seg):"
+						},
+						"description": {
+							"es": "Segundos máximos para establecer la conexión con Newbucks. Por defecto 30.",
+							"en": "Maximum seconds to establish the connection with Newbucks. Default 30.",
+							"pr": "Segundos máximos para estabelecer a conexão com o Newbucks. Padrão 30."
+						},
+						"id": "connect_timeout",
+						"css": "col-md-6",
+						"required": false
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "60",
+							"en": "60",
+							"pr": "60"
+						},
+						"title": {
+							"es": "Tiempo máximo de respuesta (seg):",
+							"en": "Response timeout (sec):",
+							"pr": "Tempo máximo de resposta (seg):"
+						},
+						"description": {
+							"es": "Segundos máximos de espera de la respuesta de la conexión. Por defecto 60 (1 min). Si se supera, el comando lanza un error.",
+							"en": "Maximum seconds to wait for the connection response. Default 60 (1 min). If exceeded, the command raises an error.",
+							"pr": "Segundos máximos de espera da resposta da conexão. Padrão 60 (1 min). Se excedido, o comando gera um erro."
+						},
+						"id": "read_timeout",
+						"css": "col-md-6",
+						"required": false
+					},
+					{
+						"type": "input",
+						"placeholder": "result",
+						"title": {
+							"es": "Asignar resultado a variable",
+							"en": "Assign result to variable",
+							"pr": "Atribuir resultado a variável"
+						},
+						"description": {
+							"es": "Nombre de la variable donde se asignará el resultado de la ejecución del comando.",
+							"en": "Name of the variable where the result of the execution of the command will be assigned.",
+							"pr": "Nome da variável onde será atribuído o resultado da execução do comando."
+						},
+						"remove_vars": true,
+						"id": "result",
+						"css": "col-md-12"
+					}
+				]
+			},
+			"video_youtube": "",
+			"icon": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJMYXllcl8xIiBkYXRhLW5hbWU9IkxheWVyIDEiIHZpZXdCb3g9IjI2MCAyMjAgNjUwIDYxMCI+CiAgPGc+CiAgICA8cGF0aCBmaWxsPSIjMzNjYjY2IiBkPSJNMjk4Ljc1LDUzNS45MmwtLjAyLDcyLjY1YzAsMi40OSwxLjMzLDQuNzksMy40OSw2LjA0bDYyLjkxLDM2LjMyYzIuMzIsMS4zNCw1LjIzLS4zNCw1LjIzLTMuMDJ2LTcyLjY1YzAtMi40OS0xLjMzLTQuNzktMy40OS02LjA0bC02Mi45LTM2LjMyYy0yLjMyLTEuMzQtNS4yMy4zMy01LjIzLDMuMDJaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjMzNjYjY2IiBkPSJNODAwLjEsNDExLjg3bC0uMDIsNzIuNjVjMCwyLjQ5LDEuMzMsNC43OSwzLjQ5LDYuMDRsNjIuOTEsMzYuMzJjMi4zMiwxLjM0LDUuMjMtLjM0LDUuMjMtMy4wMnYtNzIuNjVjMC0yLjQ5LTEuMzMtNC43OS0zLjQ5LTYuMDRsLTYyLjktMzYuMzJjLTIuMzItMS4zNC01LjIzLjMzLTUuMjMsMy4wMloiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiMzM2NiNjYiIGQ9Ik0yOTguNzUsNDg0LjI0di03OS43N2MwLTI0LjkxLDEzLjI5LTQ3LjkzLDM0Ljg3LTYwLjM5bDE0NS4xNC04My43OWMyMS41Ny0xMi40NSw0OC4xNS0xMi40NSw2OS43MywwbDExMS4zMyw2NC4yN2MzMC41MiwxNy42MiwzMC41Miw2MS42OCwwLDc5LjNsLTEyOC43Niw3NC4zNGMtMTAuNzksNi4yMy0xNy40MywxNy43NC0xNy40MywzMC4xOXYxODIuNjljMCwyMC4xMy0yMS43OSwzMi43MS0zOS4yMiwyMi42NGgwYy0yMC4wNC0xMS41Ny0zMi4zOS0zMi45Ni0zMi4zOS01Ni4xdi0xNzAuNDVjLS4wMS0yNC45MiwxMy4yOC00Ny45NCwzNC44Ni02MC4zOWw5NS4zMS01NS4wMmM1LjgxLTMuMzUsNS44MS0xMS43NCwwLTE1LjFsLTQ5Ljg0LTI4Ljc3Yy01LjM5LTMuMTEtMTIuMDQtMy4xMS0xNy40MywwbC0xMTcuMTEsNjcuNmMtMTAuNzksNi4yMy0xNy40NCwxNy43NC0xNy40MywzMC4ydjk3LjljLjAxLDIuNjgtMi44OSw0LjM2LTUuMjIsMy4wMmwtNjIuOTEtMzYuMzNjLTIuMTYtMS4yNS0zLjQ5LTMuNTUtMy40OS02LjA0WiI+PC9wYXRoPgogICAgPHBhdGggZmlsbD0iIzMzY2I2NiIgZD0iTTg2OC4yMyw1NjguOTljMi4xNiwxLjI1LDMuNDksMy41NSwzLjQ5LDYuMDR2NzkuNzdjMCwyNC45MS0xMy4yOCw0Ny45NC0zNC44Niw2MC40bC0xNDUuMTQsODMuNzhjLTIxLjU2LDEyLjQ2LTQ4LjE1LDEyLjQ2LTY5LjczLDBsLTgzLjI5LTQ4LjA4Yy0xLjUyLS44OC0xLjc2LTIuOTctLjQ4LTQuMTYsMTQuNzgtMTMuNzEsMjQuMDMtMzMuMjgsMjQuMDMtNTQuOTZ2LTYyLjExYzAtMi40OSwxLjMzLTQuNzksMy40OS02LjA0bDczLjY5LTQyLjU0YzEwLjc5LTYuMjIsMTcuNDMtMTcuNzMsMTcuNDMtMzAuMTl2LTg0LjM2YzAtMi40OSwxLjMzLTQuNzksMy40OS02LjA0bDIzLjY5LTEzLjY4YzE5LjI4LTExLjEyLDMzLjQ5LTI3Ljk3LDQxLjA3LTQ3LjgxLjY5LTEuODEsMy4zNi0xLjMyLDMuMzYuNjF2Mi4wM3MuMDIsMTcwLjQ1LjAyLDE3MC40NWMwLDI0LjkxLTEzLjI4LDQ3Ljk0LTM0Ljg2LDYwLjRsLTk1LjMyLDU1LjAyYy01LjgxLDMuMzUtNS44MSwxMS43MywwLDE1LjFsNDkuODQsMjguNzZjNS40LDMuMTIsMTIuMDUsMy4xMiwxNy40MywwbDExNy4xMS02Ny42YzEwLjc5LTYuMjIsMTcuNDMtMTcuNzMsMTcuNDMtMzAuMTlsLS4wMi05Ny45MWMwLTIuNjgsMi45MS00LjM2LDUuMjMtMy4wMmw2Mi45MSwzNi4zM1oiPjwvcGF0aD4KICA8L2c+Cjwvc3ZnPgo=",
+			"module": "connectToNewbucks",
+			"module_name": "Newbucks",
+			"visible": true,
+			"options": false,
+			"father": "module",
+			"group": "scripts",
+			"linux": true,
+			"windows": true,
+			"mac": true,
+			"docker": true
+		},
+		{
+			"title": {
+				"es": "Listar Facturas",
+				"en": "List Invoices",
+				"pr": "Listar Faturas"
+			},
+			"description": {
+				"es": "Obtener una lista de facturas desde Newbucks",
+				"en": "Get a list of invoices from Newbucks",
+				"pr": "Obter uma lista de faturas do Newbucks"
+			},
+			"form": {
+				"css": "modal-lg",
+				"inputs": [
+					
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "00000000-0000-4000-a000-000000000000",
+							"en": "00000000-0000-4000-a000-000000000000",
+							"pr": "00000000-0000-4000-a000-000000000000"
+						},
+						"title": {
+							"es": "ID del tenant",
+							"en": "Tenant ID",
+							"pr": "ID do tenant"
+						},
+						"description": {
+							"es": "ID del tenant.",
+							"en": "Tenant ID.",
+							"pr": "ID do tenant."
+						},
+						"id": "tenant_id",
+						"css": "col-md-12"
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "Búsqueda",
+							"en": "Search",
+							"pr": "Busca"
+						},
+						"title": {
+							"es": "Búsqueda",
+							"en": "Search",
+							"pr": "Busca"
+						},
+						"description": {
+							"es": "Texto a buscar en las facturas",
+							"en": "Text to search in invoices",
+							"pr": "Texto para buscar nas faturas"
+						},
+						"id": "search",
+						"css": "col-md-12",
+						"required": false
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "2026",
+							"en": "2026",
+							"pr": "2026"
+						},
+						"title": {
+							"es": "Año",
+							"en": "Year",
+							"pr": "Ano"
+						},
+						"description": {
+							"es": "Filtrar por año, ej: 2026",
+							"en": "Filter by year, e.g. 2026",
+							"pr": "Filtrar por ano, ex: 2026"
+						},
+						"id": "year",
+						"css": "col-md-4",
+						"required": false
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "Proveedor",
+							"en": "Supplier",
+							"pr": "Fornecedor"
+						},
+						"title": {
+							"es": "Proveedor",
+							"en": "Supplier",
+							"pr": "Fornecedor"
+						},
+						"description": {
+							"es": "Filtrar por proveedor",
+							"en": "Filter by supplier",
+							"pr": "Filtrar por fornecedor"
+						},
+						"id": "provider",
+						"css": "col-md-4",
+						"required": false
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "Tipo",
+							"en": "Type",
+							"pr": "Tipo"
+						},
+						"title": {
+							"es": "Tipo",
+							"en": "Type",
+							"pr": "Tipo"
+						},
+						"description": {
+							"es": "Filtrar por tipo de factura",
+							"en": "Filter by invoice type",
+							"pr": "Filtrar por tipo de fatura"
+						},
+						"id": "type",
+						"css": "col-md-4",
+						"required": false
+					},
+					{
+						"type": "select",
+						"placeholder": {
+							"es": "Seleccionar enviada",
+							"en": "Select sent",
+							"pr": "Selecionar enviada"
+						},
+						"title": {
+							"es": "Enviada",
+							"en": "Sent",
+							"pr": "Enviada"
+						},
+						"options": [
+							{
+								"title": "Any / Cualquiera",
+								"value": ""
+							},
+							{
+								"title": "true",
+								"value": "true"
+							},
+							{
+								"title": "false",
+								"value": "false"
+							}
+						],
+						"description": {
+							"es": "Filtrar por estado de envío",
+							"en": "Filter by sent status",
+							"pr": "Filtrar por status de envio"
+						},
+						"id": "is_sent",
+						"css": "col-md-4",
+						"required": false
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "50",
+							"en": "50",
+							"pr": "50"
+						},
+						"title": {
+							"es": "Límite",
+							"en": "Limit",
+							"pr": "Limite"
+						},
+						"description": {
+							"es": "Cantidad máxima de facturas a devolver",
+							"en": "Maximum number of invoices to return",
+							"pr": "Quantidade máxima de faturas a retornar"
+						},
+						"id": "limit",
+						"css": "col-md-4",
+						"required": false
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "0",
+							"en": "0",
+							"pr": "0"
+						},
+						"title": {
+							"es": "Desde",
+							"en": "Offset",
+							"pr": "Offset"
+						},
+						"description": {
+							"es": "Cantidad de facturas a saltear (paginación)",
+							"en": "Number of invoices to skip (pagination)",
+							"pr": "Quantidade de faturas a pular (paginação)"
+						},
+						"id": "offset",
+						"css": "col-md-4",
+						"required": false
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "30",
+							"en": "30",
+							"pr": "30"
+						},
+						"title": {
+							"es": "Tiempo para conectar (seg):",
+							"en": "Connection timeout (sec):",
+							"pr": "Tempo para conectar (seg):"
+						},
+						"description": {
+							"es": "Segundos máximos para establecer la conexión con Newbucks. Por defecto 30.",
+							"en": "Maximum seconds to establish the connection with Newbucks. Default 30.",
+							"pr": "Segundos máximos para estabelecer a conexão com o Newbucks. Padrão 30."
+						},
+						"id": "connect_timeout",
+						"css": "col-md-6",
+						"required": false
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "60",
+							"en": "60",
+							"pr": "60"
+						},
+						"title": {
+							"es": "Tiempo máximo de respuesta (seg):",
+							"en": "Response timeout (sec):",
+							"pr": "Tempo máximo de resposta (seg):"
+						},
+						"description": {
+							"es": "Segundos máximos de espera de la respuesta. Por defecto 60 (1 min). Si se supera, el comando lanza un error.",
+							"en": "Maximum seconds to wait for the response. Default 60 (1 min). If exceeded, the command raises an error.",
+							"pr": "Segundos máximos de espera da resposta. Padrão 60 (1 min). Se excedido, o comando gera um erro."
+						},
+						"id": "get_read_timeout",
+						"css": "col-md-6",
+						"required": false
+					},
+					{
+						"type": "input",
+						"placeholder": "result",
+						"title": {
+							"es": "Asignar resultado a variable",
+							"en": "Assign result to variable",
+							"pr": "Atribuir resultado a variável"
+						},
+						"description": {
+							"es": "Variable donde se almacenará el resultado.",
+							"en": "Variable where the result will be stored.",
+							"pr": "Variável onde o resultado será armazenado."
+						},
+						"remove_vars": true,
+						"id": "result",
+						"css": "col-md-12"
+					}
+				]
+			},
+			"video_youtube": "",
+			"icon": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJMYXllcl8xIiBkYXRhLW5hbWU9IkxheWVyIDEiIHZpZXdCb3g9IjI2MCAyMjAgNjUwIDYxMCI+CiAgPGc+CiAgICA8cGF0aCBmaWxsPSIjMzNjYjY2IiBkPSJNMjk4Ljc1LDUzNS45MmwtLjAyLDcyLjY1YzAsMi40OSwxLjMzLDQuNzksMy40OSw2LjA0bDYyLjkxLDM2LjMyYzIuMzIsMS4zNCw1LjIzLS4zNCw1LjIzLTMuMDJ2LTcyLjY1YzAtMi40OS0xLjMzLTQuNzktMy40OS02LjA0bC02Mi45LTM2LjMyYy0yLjMyLTEuMzQtNS4yMy4zMy01LjIzLDMuMDJaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjMzNjYjY2IiBkPSJNODAwLjEsNDExLjg3bC0uMDIsNzIuNjVjMCwyLjQ5LDEuMzMsNC43OSwzLjQ5LDYuMDRsNjIuOTEsMzYuMzJjMi4zMiwxLjM0LDUuMjMtLjM0LDUuMjMtMy4wMnYtNzIuNjVjMC0yLjQ5LTEuMzMtNC43OS0zLjQ5LTYuMDRsLTYyLjktMzYuMzJjLTIuMzItMS4zNC01LjIzLjMzLTUuMjMsMy4wMloiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiMzM2NiNjYiIGQ9Ik0yOTguNzUsNDg0LjI0di03OS43N2MwLTI0LjkxLDEzLjI5LTQ3LjkzLDM0Ljg3LTYwLjM5bDE0NS4xNC04My43OWMyMS41Ny0xMi40NSw0OC4xNS0xMi40NSw2OS43MywwbDExMS4zMyw2NC4yN2MzMC41MiwxNy42MiwzMC41Miw2MS42OCwwLDc5LjNsLTEyOC43Niw3NC4zNGMtMTAuNzksNi4yMy0xNy40MywxNy43NC0xNy40MywzMC4xOXYxODIuNjljMCwyMC4xMy0yMS43OSwzMi43MS0zOS4yMiwyMi42NGgwYy0yMC4wNC0xMS41Ny0zMi4zOS0zMi45Ni0zMi4zOS01Ni4xdi0xNzAuNDVjLS4wMS0yNC45MiwxMy4yOC00Ny45NCwzNC44Ni02MC4zOWw5NS4zMS01NS4wMmM1LjgxLTMuMzUsNS44MS0xMS43NCwwLTE1LjFsLTQ5Ljg0LTI4Ljc3Yy01LjM5LTMuMTEtMTIuMDQtMy4xMS0xNy40MywwbC0xMTcuMTEsNjcuNmMtMTAuNzksNi4yMy0xNy40NCwxNy43NC0xNy40MywzMC4ydjk3LjljLjAxLDIuNjgtMi44OSw0LjM2LTUuMjIsMy4wMmwtNjIuOTEtMzYuMzNjLTIuMTYtMS4yNS0zLjQ5LTMuNTUtMy40OS02LjA0WiI+PC9wYXRoPgogICAgPHBhdGggZmlsbD0iIzMzY2I2NiIgZD0iTTg2OC4yMyw1NjguOTljMi4xNiwxLjI1LDMuNDksMy41NSwzLjQ5LDYuMDR2NzkuNzdjMCwyNC45MS0xMy4yOCw0Ny45NC0zNC44Niw2MC40bC0xNDUuMTQsODMuNzhjLTIxLjU2LDEyLjQ2LTQ4LjE1LDEyLjQ2LTY5LjczLDBsLTgzLjI5LTQ4LjA4Yy0xLjUyLS44OC0xLjc2LTIuOTctLjQ4LTQuMTYsMTQuNzgtMTMuNzEsMjQuMDMtMzMuMjgsMjQuMDMtNTQuOTZ2LTYyLjExYzAtMi40OSwxLjMzLTQuNzksMy40OS02LjA0bDczLjY5LTQyLjU0YzEwLjc5LTYuMjIsMTcuNDMtMTcuNzMsMTcuNDMtMzAuMTl2LTg0LjM2YzAtMi40OSwxLjMzLTQuNzksMy40OS02LjA0bDIzLjY5LTEzLjY4YzE5LjI4LTExLjEyLDMzLjQ5LTI3Ljk3LDQxLjA3LTQ3LjgxLjY5LTEuODEsMy4zNi0xLjMyLDMuMzYuNjF2Mi4wM3MuMDIsMTcwLjQ1LjAyLDE3MC40NWMwLDI0LjkxLTEzLjI4LDQ3Ljk0LTM0Ljg2LDYwLjRsLTk1LjMyLDU1LjAyYy01LjgxLDMuMzUtNS44MSwxMS43MywwLDE1LjFsNDkuODQsMjguNzZjNS40LDMuMTIsMTIuMDUsMy4xMiwxNy40MywwbDExNy4xMS02Ny42YzEwLjc5LTYuMjIsMTcuNDMtMTcuNzMsMTcuNDMtMzAuMTlsLS4wMi05Ny45MWMwLTIuNjgsMi45MS00LjM2LDUuMjMtMy4wMmw2Mi45MSwzNi4zM1oiPjwvcGF0aD4KICA8L2c+Cjwvc3ZnPgo=",
+			"module": "listInvoices",
+			"module_name": "Newbucks",
+			"visible": true,
+			"options": false,
+			"father": "module",
+			"group": "scripts",
+			"linux": true,
+			"windows": true,
+			"mac": true,
+			"docker": true
+		},
+		{
+			"title": {
+				"es": "Listar Proveedores",
+				"en": "List Suppliers",
+				"pr": "Listar Fornecedores"
+			},
+			"description": {
+				"es": "Listar los proveedores de un tenant",
+				"en": "List the suppliers of a tenant",
+				"pr": "Listar os fornecedores de um tenant"
+			},
+			"form": {
+				"css": "modal-lg",
+				"inputs": [
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "00000000-0000-4000-a000-000000000000",
+							"en": "00000000-0000-4000-a000-000000000000",
+							"pr": "00000000-0000-4000-a000-000000000000"
+						},
+						"title": {
+							"es": "ID del tenant",
+							"en": "Tenant ID",
+							"pr": "ID do tenant"
+						},
+						"description": {
+							"es": "El ID del tenant del que se listarán los proveedores",
+							"en": "The ID of the tenant whose suppliers will be listed",
+							"pr": "O ID do tenant cujos fornecedores serão listados"
+						},
+						"id": "tenant_id",
+						"css": "col-md-12"
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "30",
+							"en": "30",
+							"pr": "30"
+						},
+						"title": {
+							"es": "Tiempo para conectar (seg):",
+							"en": "Connection timeout (sec):",
+							"pr": "Tempo para conectar (seg):"
+						},
+						"description": {
+							"es": "Segundos máximos para establecer la conexión con Newbucks. Por defecto 30.",
+							"en": "Maximum seconds to establish the connection with Newbucks. Default 30.",
+							"pr": "Segundos máximos para estabelecer a conexão com o Newbucks. Padrão 30."
+						},
+						"id": "connect_timeout",
+						"css": "col-md-6",
+						"required": false
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "60",
+							"en": "60",
+							"pr": "60"
+						},
+						"title": {
+							"es": "Tiempo máximo de respuesta (seg):",
+							"en": "Response timeout (sec):",
+							"pr": "Tempo máximo de resposta (seg):"
+						},
+						"description": {
+							"es": "Segundos máximos de espera de la respuesta. Por defecto 60 (1 min). Si se supera, el comando lanza un error.",
+							"en": "Maximum seconds to wait for the response. Default 60 (1 min). If exceeded, the command raises an error.",
+							"pr": "Segundos máximos de espera da resposta. Padrão 60 (1 min). Se excedido, o comando gera um erro."
+						},
+						"id": "get_read_timeout",
+						"css": "col-md-6",
+						"required": false
+					},
+					{
+						"type": "input",
+						"placeholder": "result",
+						"title": {
+							"es": "Asignar resultado a variable",
+							"en": "Assign result to variable",
+							"pr": "Atribuir resultado a variável"
+						},
+						"description": {
+							"es": "Variable donde se almacenará el resultado.",
+							"en": "Variable where the result will be stored.",
+							"pr": "Variável onde o resultado será armazenado."
+						},
+						"remove_vars": true,
+						"id": "result",
+						"css": "col-md-12"
+					}
+				]
+			},
+			"video_youtube": "",
+			"icon": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJMYXllcl8xIiBkYXRhLW5hbWU9IkxheWVyIDEiIHZpZXdCb3g9IjI2MCAyMjAgNjUwIDYxMCI+CiAgPGc+CiAgICA8cGF0aCBmaWxsPSIjMzNjYjY2IiBkPSJNMjk4Ljc1LDUzNS45MmwtLjAyLDcyLjY1YzAsMi40OSwxLjMzLDQuNzksMy40OSw2LjA0bDYyLjkxLDM2LjMyYzIuMzIsMS4zNCw1LjIzLS4zNCw1LjIzLTMuMDJ2LTcyLjY1YzAtMi40OS0xLjMzLTQuNzktMy40OS02LjA0bC02Mi45LTM2LjMyYy0yLjMyLTEuMzQtNS4yMy4zMy01LjIzLDMuMDJaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjMzNjYjY2IiBkPSJNODAwLjEsNDExLjg3bC0uMDIsNzIuNjVjMCwyLjQ5LDEuMzMsNC43OSwzLjQ5LDYuMDRsNjIuOTEsMzYuMzJjMi4zMiwxLjM0LDUuMjMtLjM0LDUuMjMtMy4wMnYtNzIuNjVjMC0yLjQ5LTEuMzMtNC43OS0zLjQ5LTYuMDRsLTYyLjktMzYuMzJjLTIuMzItMS4zNC01LjIzLjMzLTUuMjMsMy4wMloiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiMzM2NiNjYiIGQ9Ik0yOTguNzUsNDg0LjI0di03OS43N2MwLTI0LjkxLDEzLjI5LTQ3LjkzLDM0Ljg3LTYwLjM5bDE0NS4xNC04My43OWMyMS41Ny0xMi40NSw0OC4xNS0xMi40NSw2OS43MywwbDExMS4zMyw2NC4yN2MzMC41MiwxNy42MiwzMC41Miw2MS42OCwwLDc5LjNsLTEyOC43Niw3NC4zNGMtMTAuNzksNi4yMy0xNy40MywxNy43NC0xNy40MywzMC4xOXYxODIuNjljMCwyMC4xMy0yMS43OSwzMi43MS0zOS4yMiwyMi42NGgwYy0yMC4wNC0xMS41Ny0zMi4zOS0zMi45Ni0zMi4zOS01Ni4xdi0xNzAuNDVjLS4wMS0yNC45MiwxMy4yOC00Ny45NCwzNC44Ni02MC4zOWw5NS4zMS01NS4wMmM1LjgxLTMuMzUsNS44MS0xMS43NCwwLTE1LjFsLTQ5Ljg0LTI4Ljc3Yy01LjM5LTMuMTEtMTIuMDQtMy4xMS0xNy40MywwbC0xMTcuMTEsNjcuNmMtMTAuNzksNi4yMy0xNy40NCwxNy43NC0xNy40MywzMC4ydjk3LjljLjAxLDIuNjgtMi44OSw0LjM2LTUuMjIsMy4wMmwtNjIuOTEtMzYuMzNjLTIuMTYtMS4yNS0zLjQ5LTMuNTUtMy40OS02LjA0WiI+PC9wYXRoPgogICAgPHBhdGggZmlsbD0iIzMzY2I2NiIgZD0iTTg2OC4yMyw1NjguOTljMi4xNiwxLjI1LDMuNDksMy41NSwzLjQ5LDYuMDR2NzkuNzdjMCwyNC45MS0xMy4yOCw0Ny45NC0zNC44Niw2MC40bC0xNDUuMTQsODMuNzhjLTIxLjU2LDEyLjQ2LTQ4LjE1LDEyLjQ2LTY5LjczLDBsLTgzLjI5LTQ4LjA4Yy0xLjUyLS44OC0xLjc2LTIuOTctLjQ4LTQuMTYsMTQuNzgtMTMuNzEsMjQuMDMtMzMuMjgsMjQuMDMtNTQuOTZ2LTYyLjExYzAtMi40OSwxLjMzLTQuNzksMy40OS02LjA0bDczLjY5LTQyLjU0YzEwLjc5LTYuMjIsMTcuNDMtMTcuNzMsMTcuNDMtMzAuMTl2LTg0LjM2YzAtMi40OSwxLjMzLTQuNzksMy40OS02LjA0bDIzLjY5LTEzLjY4YzE5LjI4LTExLjEyLDMzLjQ5LTI3Ljk3LDQxLjA3LTQ3LjgxLjY5LTEuODEsMy4zNi0xLjMyLDMuMzYuNjF2Mi4wM3MuMDIsMTcwLjQ1LjAyLDE3MC40NWMwLDI0LjkxLTEzLjI4LDQ3Ljk0LTM0Ljg2LDYwLjRsLTk1LjMyLDU1LjAyYy01LjgxLDMuMzUtNS44MSwxMS43MywwLDE1LjFsNDkuODQsMjguNzZjNS40LDMuMTIsMTIuMDUsMy4xMiwxNy40MywwbDExNy4xMS02Ny42YzEwLjc5LTYuMjIsMTcuNDMtMTcuNzMsMTcuNDMtMzAuMTlsLS4wMi05Ny45MWMwLTIuNjgsMi45MS00LjM2LDUuMjMtMy4wMmw2Mi45MSwzNi4zM1oiPjwvcGF0aD4KICA8L2c+Cjwvc3ZnPgo=",
+			"module": "listSuppliers",
+			"module_name": "Newbucks",
+			"visible": true,
+			"options": false,
+			"father": "module",
+			"group": "scripts",
+			"linux": true,
+			"windows": true,
+			"mac": true,
+			"docker": true
+		},
+		{
+			"title": {
+				"es": "Subir Factura",
+				"en": "Upload Invoice",
+				"pr": "Carregar Fatura"
+			},
+			"description": {
+				"es": "Subir una factura al sistema",
+				"en": "Upload an invoice to the system",
+				"pr": "Carregar uma fatura no sistema"
+			},
+			"form": {
+				"css": "modal-lg",
+				"inputs": [
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "00000000-0000-4000-a000-000000000000",
+							"en": "00000000-0000-4000-a000-000000000000",
+							"pr": "00000000-0000-4000-a000-000000000000"
+						},
+						"title": {
+							"es": "ID del tenant",
+							"en": "Tenant ID",
+							"pr": "ID do tenant"
+						},
+						"description": {
+							"es": "El ID del tenant que recibirá la factura",
+							"en": "The ID of the tenant that will receive the invoice",
+							"pr": "O ID do tenant que receberá a fatura"
+						},
+						"id": "tenant_id",
+						"css": "col-md-12"
+					},
+					{
+						"type": "file_select",
+						"placeholder": {
+							"es": "C:/facturas/factura.zip",
+							"en": "C:/invoices/invoice.zip",
+							"pr": "C:/faturas/fatura.zip"
+						},
+						"title": {
+							"es": "Ruta del archivo",
+							"en": "File path",
+							"pr": "Caminho do arquivo"
+						},
+						"description": {
+							"es": "Ruta del archivo ZIP a subir",
+							"en": "Path of the ZIP file to upload",
+							"pr": "Caminho do arquivo ZIP a carregar"
+						},
+						"id": "file_path",
+						"css": "col-md-12"
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "30",
+							"en": "30",
+							"pr": "30"
+						},
+						"title": {
+							"es": "Tiempo para conectar (seg):",
+							"en": "Connection timeout (sec):",
+							"pr": "Tempo para conectar (seg):"
+						},
+						"description": {
+							"es": "Segundos máximos para establecer la conexión con Newbucks. Por defecto 30.",
+							"en": "Maximum seconds to establish the connection with Newbucks. Default 30.",
+							"pr": "Segundos máximos para estabelecer a conexão com o Newbucks. Padrão 30."
+						},
+						"id": "connect_timeout",
+						"css": "col-md-6",
+						"required": false
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "300",
+							"en": "300",
+							"pr": "300"
+						},
+						"title": {
+							"es": "Tiempo máximo de respuesta (seg):",
+							"en": "Response timeout (sec):",
+							"pr": "Tempo máximo de resposta (seg):"
+						},
+						"description": {
+							"es": "Segundos máximos de espera de la respuesta. Por defecto 300 (5 min). Si se supera, el comando lanza un error.",
+							"en": "Maximum seconds to wait for the response. Default 300 (5 min). If exceeded, the command raises an error.",
+							"pr": "Segundos máximos de espera da resposta. Padrão 300 (5 min). Se excedido, o comando gera um erro."
+						},
+						"id": "read_timeout",
+						"css": "col-md-6",
+						"required": false
+					},
+					{
+						"type": "input",
+						"placeholder": "result",
+						"title": {
+							"es": "Asignar resultado a variable",
+							"en": "Assign result to variable",
+							"pr": "Atribuir resultado a variável"
+						},
+						"description": {
+							"es": "Variable donde se almacenará el resultado.",
+							"en": "Variable where the result will be stored.",
+							"pr": "Variável onde o resultado será armazenado."
+						},
+						"remove_vars": true,
+						"id": "result",
+						"css": "col-md-12"
+					}
+				]
+			},
+			"video_youtube": "",
+			"icon": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJMYXllcl8xIiBkYXRhLW5hbWU9IkxheWVyIDEiIHZpZXdCb3g9IjI2MCAyMjAgNjUwIDYxMCI+CiAgPGc+CiAgICA8cGF0aCBmaWxsPSIjMzNjYjY2IiBkPSJNMjk4Ljc1LDUzNS45MmwtLjAyLDcyLjY1YzAsMi40OSwxLjMzLDQuNzksMy40OSw2LjA0bDYyLjkxLDM2LjMyYzIuMzIsMS4zNCw1LjIzLS4zNCw1LjIzLTMuMDJ2LTcyLjY1YzAtMi40OS0xLjMzLTQuNzktMy40OS02LjA0bC02Mi45LTM2LjMyYy0yLjMyLTEuMzQtNS4yMy4zMy01LjIzLDMuMDJaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjMzNjYjY2IiBkPSJNODAwLjEsNDExLjg3bC0uMDIsNzIuNjVjMCwyLjQ5LDEuMzMsNC43OSwzLjQ5LDYuMDRsNjIuOTEsMzYuMzJjMi4zMiwxLjM0LDUuMjMtLjM0LDUuMjMtMy4wMnYtNzIuNjVjMC0yLjQ5LTEuMzMtNC43OS0zLjQ5LTYuMDRsLTYyLjktMzYuMzJjLTIuMzItMS4zNC01LjIzLjMzLTUuMjMsMy4wMloiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiMzM2NiNjYiIGQ9Ik0yOTguNzUsNDg0LjI0di03OS43N2MwLTI0LjkxLDEzLjI5LTQ3LjkzLDM0Ljg3LTYwLjM5bDE0NS4xNC04My43OWMyMS41Ny0xMi40NSw0OC4xNS0xMi40NSw2OS43MywwbDExMS4zMyw2NC4yN2MzMC41MiwxNy42MiwzMC41Miw2MS42OCwwLDc5LjNsLTEyOC43Niw3NC4zNGMtMTAuNzksNi4yMy0xNy40MywxNy43NC0xNy40MywzMC4xOXYxODIuNjljMCwyMC4xMy0yMS43OSwzMi43MS0zOS4yMiwyMi42NGgwYy0yMC4wNC0xMS41Ny0zMi4zOS0zMi45Ni0zMi4zOS01Ni4xdi0xNzAuNDVjLS4wMS0yNC45MiwxMy4yOC00Ny45NCwzNC44Ni02MC4zOWw5NS4zMS01NS4wMmM1LjgxLTMuMzUsNS44MS0xMS43NCwwLTE1LjFsLTQ5Ljg0LTI4Ljc3Yy01LjM5LTMuMTEtMTIuMDQtMy4xMS0xNy40MywwbC0xMTcuMTEsNjcuNmMtMTAuNzksNi4yMy0xNy40NCwxNy43NC0xNy40MywzMC4ydjk3LjljLjAxLDIuNjgtMi44OSw0LjM2LTUuMjIsMy4wMmwtNjIuOTEtMzYuMzNjLTIuMTYtMS4yNS0zLjQ5LTMuNTUtMy40OS02LjA0WiI+PC9wYXRoPgogICAgPHBhdGggZmlsbD0iIzMzY2I2NiIgZD0iTTg2OC4yMyw1NjguOTljMi4xNiwxLjI1LDMuNDksMy41NSwzLjQ5LDYuMDR2NzkuNzdjMCwyNC45MS0xMy4yOCw0Ny45NC0zNC44Niw2MC40bC0xNDUuMTQsODMuNzhjLTIxLjU2LDEyLjQ2LTQ4LjE1LDEyLjQ2LTY5LjczLDBsLTgzLjI5LTQ4LjA4Yy0xLjUyLS44OC0xLjc2LTIuOTctLjQ4LTQuMTYsMTQuNzgtMTMuNzEsMjQuMDMtMzMuMjgsMjQuMDMtNTQuOTZ2LTYyLjExYzAtMi40OSwxLjMzLTQuNzksMy40OS02LjA0bDczLjY5LTQyLjU0YzEwLjc5LTYuMjIsMTcuNDMtMTcuNzMsMTcuNDMtMzAuMTl2LTg0LjM2YzAtMi40OSwxLjMzLTQuNzksMy40OS02LjA0bDIzLjY5LTEzLjY4YzE5LjI4LTExLjEyLDMzLjQ5LTI3Ljk3LDQxLjA3LTQ3LjgxLjY5LTEuODEsMy4zNi0xLjMyLDMuMzYuNjF2Mi4wM3MuMDIsMTcwLjQ1LjAyLDE3MC40NWMwLDI0LjkxLTEzLjI4LDQ3Ljk0LTM0Ljg2LDYwLjRsLTk1LjMyLDU1LjAyYy01LjgxLDMuMzUtNS44MSwxMS43MywwLDE1LjFsNDkuODQsMjguNzZjNS40LDMuMTIsMTIuMDUsMy4xMiwxNy40MywwbDExNy4xMS02Ny42YzEwLjc5LTYuMjIsMTcuNDMtMTcuNzMsMTcuNDMtMzAuMTlsLS4wMi05Ny45MWMwLTIuNjgsMi45MS00LjM2LDUuMjMtMy4wMmw2Mi45MSwzNi4zM1oiPjwvcGF0aD4KICA8L2c+Cjwvc3ZnPgo=",
+			"module": "uploadInvoice",
+			"module_name": "Newbucks",
+			"visible": true,
+			"options": false,
+			"father": "module",
+			"group": "scripts",
+			"linux": true,
+			"windows": true,
+			"mac": true,
+			"docker": true
+		},
+		{
+			"title": {
+				"es": "Obtener una Factura",
+				"en": "Get Invoice",
+				"pr": "Obter uma Fatura"
+			},
+			"description": {
+				"es": "Obtener una factura del sistema",
+				"en": "Get an invoice from the system",
+				"pr": "Obter uma fatura do sistema"
+			},
+			"form": {
+				"css": "modal-lg",
+				"inputs": [
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "00000000-0000-4000-a000-000000000000",
+							"en": "00000000-0000-4000-a000-000000000000",
+							"pr": "00000000-0000-4000-a000-000000000000"
+						},
+						"title": {
+							"es": "ID del tenant",
+							"en": "Tenant ID",
+							"pr": "ID do tenant"
+						},
+						"description": {
+							"es": "El ID del tenant que posee la factura",
+							"en": "The ID of the tenant that owns the invoice",
+							"pr": "O ID do tenant que possui a fatura"
+						},
+						"id": "tenant_id",
+						"css": "col-md-12"
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "ID de la Factura",
+							"en": "Invoice ID",
+							"pr": "ID da Fatura"
+						},
+						"title": {
+							"es": "ID de la Factura",
+							"en": "Invoice ID",
+							"pr": "ID da Fatura"
+						},
+						"description": {
+							"es": "El ID de la factura a obtener",
+							"en": "The ID of the invoice to retrieve",
+							"pr": "O ID da fatura a obter"
+						},
+						"id": "invoice_id",
+						"css": "col-md-12"
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "30",
+							"en": "30",
+							"pr": "30"
+						},
+						"title": {
+							"es": "Tiempo para conectar (seg):",
+							"en": "Connection timeout (sec):",
+							"pr": "Tempo para conectar (seg):"
+						},
+						"description": {
+							"es": "Segundos máximos para establecer la conexión con Newbucks. Por defecto 30.",
+							"en": "Maximum seconds to establish the connection with Newbucks. Default 30.",
+							"pr": "Segundos máximos para estabelecer a conexão com o Newbucks. Padrão 30."
+						},
+						"id": "connect_timeout",
+						"css": "col-md-6",
+						"required": false
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "60",
+							"en": "60",
+							"pr": "60"
+						},
+						"title": {
+							"es": "Tiempo máximo de respuesta (seg):",
+							"en": "Response timeout (sec):",
+							"pr": "Tempo máximo de resposta (seg):"
+						},
+						"description": {
+							"es": "Segundos máximos de espera de la respuesta. Por defecto 60 (1 min). Si se supera, el comando lanza un error.",
+							"en": "Maximum seconds to wait for the response. Default 60 (1 min). If exceeded, the command raises an error.",
+							"pr": "Segundos máximos de espera da resposta. Padrão 60 (1 min). Se excedido, o comando gera um erro."
+						},
+						"id": "get_read_timeout",
+						"css": "col-md-6",
+						"required": false
+					},
+					{
+						"type": "input",
+						"placeholder": "result",
+						"title": {
+							"es": "Asignar resultado a variable",
+							"en": "Assign result to variable",
+							"pr": "Atribuir resultado a variável"
+						},
+						"description": {
+							"es": "Variable donde se almacenará el resultado.",
+							"en": "Variable where the result will be stored.",
+							"pr": "Variável onde o resultado será armazenado."
+						},
+						"remove_vars": true,
+						"id": "result",
+						"css": "col-md-12"
+					}
+				]
+			},
+			"video_youtube": "",
+			"icon": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJMYXllcl8xIiBkYXRhLW5hbWU9IkxheWVyIDEiIHZpZXdCb3g9IjI2MCAyMjAgNjUwIDYxMCI+CiAgPGc+CiAgICA8cGF0aCBmaWxsPSIjMzNjYjY2IiBkPSJNMjk4Ljc1LDUzNS45MmwtLjAyLDcyLjY1YzAsMi40OSwxLjMzLDQuNzksMy40OSw2LjA0bDYyLjkxLDM2LjMyYzIuMzIsMS4zNCw1LjIzLS4zNCw1LjIzLTMuMDJ2LTcyLjY1YzAtMi40OS0xLjMzLTQuNzktMy40OS02LjA0bC02Mi45LTM2LjMyYy0yLjMyLTEuMzQtNS4yMy4zMy01LjIzLDMuMDJaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjMzNjYjY2IiBkPSJNODAwLjEsNDExLjg3bC0uMDIsNzIuNjVjMCwyLjQ5LDEuMzMsNC43OSwzLjQ5LDYuMDRsNjIuOTEsMzYuMzJjMi4zMiwxLjM0LDUuMjMtLjM0LDUuMjMtMy4wMnYtNzIuNjVjMC0yLjQ5LTEuMzMtNC43OS0zLjQ5LTYuMDRsLTYyLjktMzYuMzJjLTIuMzItMS4zNC01LjIzLjMzLTUuMjMsMy4wMloiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiMzM2NiNjYiIGQ9Ik0yOTguNzUsNDg0LjI0di03OS43N2MwLTI0LjkxLDEzLjI5LTQ3LjkzLDM0Ljg3LTYwLjM5bDE0NS4xNC04My43OWMyMS41Ny0xMi40NSw0OC4xNS0xMi40NSw2OS43MywwbDExMS4zMyw2NC4yN2MzMC41MiwxNy42MiwzMC41Miw2MS42OCwwLDc5LjNsLTEyOC43Niw3NC4zNGMtMTAuNzksNi4yMy0xNy40MywxNy43NC0xNy40MywzMC4xOXYxODIuNjljMCwyMC4xMy0yMS43OSwzMi43MS0zOS4yMiwyMi42NGgwYy0yMC4wNC0xMS41Ny0zMi4zOS0zMi45Ni0zMi4zOS01Ni4xdi0xNzAuNDVjLS4wMS0yNC45MiwxMy4yOC00Ny45NCwzNC44Ni02MC4zOWw5NS4zMS01NS4wMmM1LjgxLTMuMzUsNS44MS0xMS43NCwwLTE1LjFsLTQ5Ljg0LTI4Ljc3Yy01LjM5LTMuMTEtMTIuMDQtMy4xMS0xNy40MywwbC0xMTcuMTEsNjcuNmMtMTAuNzksNi4yMy0xNy40NCwxNy43NC0xNy40MywzMC4ydjk3LjljLjAxLDIuNjgtMi44OSw0LjM2LTUuMjIsMy4wMmwtNjIuOTEtMzYuMzNjLTIuMTYtMS4yNS0zLjQ5LTMuNTUtMy40OS02LjA0WiI+PC9wYXRoPgogICAgPHBhdGggZmlsbD0iIzMzY2I2NiIgZD0iTTg2OC4yMyw1NjguOTljMi4xNiwxLjI1LDMuNDksMy41NSwzLjQ5LDYuMDR2NzkuNzdjMCwyNC45MS0xMy4yOCw0Ny45NC0zNC44Niw2MC40bC0xNDUuMTQsODMuNzhjLTIxLjU2LDEyLjQ2LTQ4LjE1LDEyLjQ2LTY5LjczLDBsLTgzLjI5LTQ4LjA4Yy0xLjUyLS44OC0xLjc2LTIuOTctLjQ4LTQuMTYsMTQuNzgtMTMuNzEsMjQuMDMtMzMuMjgsMjQuMDMtNTQuOTZ2LTYyLjExYzAtMi40OSwxLjMzLTQuNzksMy40OS02LjA0bDczLjY5LTQyLjU0YzEwLjc5LTYuMjIsMTcuNDMtMTcuNzMsMTcuNDMtMzAuMTl2LTg0LjM2YzAtMi40OSwxLjMzLTQuNzksMy40OS02LjA0bDIzLjY5LTEzLjY4YzE5LjI4LTExLjEyLDMzLjQ5LTI3Ljk3LDQxLjA3LTQ3LjgxLjY5LTEuODEsMy4zNi0xLjMyLDMuMzYuNjF2Mi4wM3MuMDIsMTcwLjQ1LjAyLDE3MC40NWMwLDI0LjkxLTEzLjI4LDQ3Ljk0LTM0Ljg2LDYwLjRsLTk1LjMyLDU1LjAyYy01LjgxLDMuMzUtNS44MSwxMS43MywwLDE1LjFsNDkuODQsMjguNzZjNS40LDMuMTIsMTIuMDUsMy4xMiwxNy40MywwbDExNy4xMS02Ny42YzEwLjc5LTYuMjIsMTcuNDMtMTcuNzMsMTcuNDMtMzAuMTlsLS4wMi05Ny45MWMwLTIuNjgsMi45MS00LjM2LDUuMjMtMy4wMmw2Mi45MSwzNi4zM1oiPjwvcGF0aD4KICA8L2c+Cjwvc3ZnPgo=",
+			"module": "getInvoice",
+			"module_name": "Newbucks",
+			"visible": true,
+			"options": false,
+			"father": "module",
+			"group": "scripts",
+			"linux": true,
+			"windows": true,
+			"mac": true,
+			"docker": true
+		},
+		{
+			"title": {
+				"es": "Listar Facturas Pendientes",
+				"en": "List Payable Invoices",
+				"pr": "Listar Faturas Pendentes"
+			},
+			"description": {
+				"es": "Listar todas las facturas pendientes",
+				"en": "List all pending invoices",
+				"pr": "Listar todas as faturas pendentes"
+			},
+			"form": {
+				"css": "modal-lg",
+				"inputs": [
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "00000000-0000-4000-a000-000000000000",
+							"en": "00000000-0000-4000-a000-000000000000",
+							"pr": "00000000-0000-4000-a000-000000000000"
+						},
+						"title": {
+							"es": "ID del tenant",
+							"en": "Tenant ID",
+							"pr": "ID do tenant"
+						},
+						"description": {
+							"es": "El ID del tenant del que se listarán las facturas por pagar",
+							"en": "The ID of the tenant whose payable invoices will be listed",
+							"pr": "O ID do tenant cujas faturas a pagar serão listadas"
+						},
+						"id": "tenant_id",
+						"css": "col-md-8"
+					},
+					{
+						"type": "checkbox",
+						"placeholder": {
+							"es": "False",
+							"en": "False",
+							"pr": "False"
+						},
+						"title": {
+							"es": "Incluir pagadas",
+							"en": "Include paid",
+							"pr": "Incluir pagas"
+						},
+						"description": {
+							"es": "Incluir también las facturas que ya están pagadas",
+							"en": "Also include invoices that are already paid",
+							"pr": "Incluir também as faturas que já estão pagas"
+						},
+						"id": "include_paid",
+						"css": "col-md-4",
+						"default": false,
+						"required": false
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "30",
+							"en": "30",
+							"pr": "30"
+						},
+						"title": {
+							"es": "Tiempo para conectar (seg):",
+							"en": "Connection timeout (sec):",
+							"pr": "Tempo para conectar (seg):"
+						},
+						"description": {
+							"es": "Segundos máximos para establecer la conexión con Newbucks. Por defecto 30.",
+							"en": "Maximum seconds to establish the connection with Newbucks. Default 30.",
+							"pr": "Segundos máximos para estabelecer a conexão com o Newbucks. Padrão 30."
+						},
+						"id": "connect_timeout",
+						"css": "col-md-6",
+						"required": false
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "60",
+							"en": "60",
+							"pr": "60"
+						},
+						"title": {
+							"es": "Tiempo máximo de respuesta (seg):",
+							"en": "Response timeout (sec):",
+							"pr": "Tempo máximo de resposta (seg):"
+						},
+						"description": {
+							"es": "Segundos máximos de espera de la respuesta. Por defecto 60 (1 min). Si se supera, el comando lanza un error.",
+							"en": "Maximum seconds to wait for the response. Default 60 (1 min). If exceeded, the command raises an error.",
+							"pr": "Segundos máximos de espera da resposta. Padrão 60 (1 min). Se excedido, o comando gera um erro."
+						},
+						"id": "get_read_timeout",
+						"css": "col-md-6",
+						"required": false
+					},
+					{
+						"type": "input",
+						"placeholder": "result",
+						"title": {
+							"es": "Asignar resultado a variable",
+							"en": "Assign result to variable",
+							"pr": "Atribuir resultado a variável"
+						},
+						"description": {
+							"es": "Variable donde se almacenará el resultado.",
+							"en": "Variable where the result will be stored.",
+							"pr": "Variável onde o resultado será armazenado."
+						},
+						"remove_vars": true,
+						"id": "result",
+						"css": "col-md-12"
+					}
+				]
+			},
+			"video_youtube": "",
+			"icon": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJMYXllcl8xIiBkYXRhLW5hbWU9IkxheWVyIDEiIHZpZXdCb3g9IjI2MCAyMjAgNjUwIDYxMCI+CiAgPGc+CiAgICA8cGF0aCBmaWxsPSIjMzNjYjY2IiBkPSJNMjk4Ljc1LDUzNS45MmwtLjAyLDcyLjY1YzAsMi40OSwxLjMzLDQuNzksMy40OSw2LjA0bDYyLjkxLDM2LjMyYzIuMzIsMS4zNCw1LjIzLS4zNCw1LjIzLTMuMDJ2LTcyLjY1YzAtMi40OS0xLjMzLTQuNzktMy40OS02LjA0bC02Mi45LTM2LjMyYy0yLjMyLTEuMzQtNS4yMy4zMy01LjIzLDMuMDJaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjMzNjYjY2IiBkPSJNODAwLjEsNDExLjg3bC0uMDIsNzIuNjVjMCwyLjQ5LDEuMzMsNC43OSwzLjQ5LDYuMDRsNjIuOTEsMzYuMzJjMi4zMiwxLjM0LDUuMjMtLjM0LDUuMjMtMy4wMnYtNzIuNjVjMC0yLjQ5LTEuMzMtNC43OS0zLjQ5LTYuMDRsLTYyLjktMzYuMzJjLTIuMzItMS4zNC01LjIzLjMzLTUuMjMsMy4wMloiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiMzM2NiNjYiIGQ9Ik0yOTguNzUsNDg0LjI0di03OS43N2MwLTI0LjkxLDEzLjI5LTQ3LjkzLDM0Ljg3LTYwLjM5bDE0NS4xNC04My43OWMyMS41Ny0xMi40NSw0OC4xNS0xMi40NSw2OS43MywwbDExMS4zMyw2NC4yN2MzMC41MiwxNy42MiwzMC41Miw2MS42OCwwLDc5LjNsLTEyOC43Niw3NC4zNGMtMTAuNzksNi4yMy0xNy40MywxNy43NC0xNy40MywzMC4xOXYxODIuNjljMCwyMC4xMy0yMS43OSwzMi43MS0zOS4yMiwyMi42NGgwYy0yMC4wNC0xMS41Ny0zMi4zOS0zMi45Ni0zMi4zOS01Ni4xdi0xNzAuNDVjLS4wMS0yNC45MiwxMy4yOC00Ny45NCwzNC44Ni02MC4zOWw5NS4zMS01NS4wMmM1LjgxLTMuMzUsNS44MS0xMS43NCwwLTE1LjFsLTQ5Ljg0LTI4Ljc3Yy01LjM5LTMuMTEtMTIuMDQtMy4xMS0xNy40MywwbC0xMTcuMTEsNjcuNmMtMTAuNzksNi4yMy0xNy40NCwxNy43NC0xNy40MywzMC4ydjk3LjljLjAxLDIuNjgtMi44OSw0LjM2LTUuMjIsMy4wMmwtNjIuOTEtMzYuMzNjLTIuMTYtMS4yNS0zLjQ5LTMuNTUtMy40OS02LjA0WiI+PC9wYXRoPgogICAgPHBhdGggZmlsbD0iIzMzY2I2NiIgZD0iTTg2OC4yMyw1NjguOTljMi4xNiwxLjI1LDMuNDksMy41NSwzLjQ5LDYuMDR2NzkuNzdjMCwyNC45MS0xMy4yOCw0Ny45NC0zNC44Niw2MC40bC0xNDUuMTQsODMuNzhjLTIxLjU2LDEyLjQ2LTQ4LjE1LDEyLjQ2LTY5LjczLDBsLTgzLjI5LTQ4LjA4Yy0xLjUyLS44OC0xLjc2LTIuOTctLjQ4LTQuMTYsMTQuNzgtMTMuNzEsMjQuMDMtMzMuMjgsMjQuMDMtNTQuOTZ2LTYyLjExYzAtMi40OSwxLjMzLTQuNzksMy40OS02LjA0bDczLjY5LTQyLjU0YzEwLjc5LTYuMjIsMTcuNDMtMTcuNzMsMTcuNDMtMzAuMTl2LTg0LjM2YzAtMi40OSwxLjMzLTQuNzksMy40OS02LjA0bDIzLjY5LTEzLjY4YzE5LjI4LTExLjEyLDMzLjQ5LTI3Ljk3LDQxLjA3LTQ3LjgxLjY5LTEuODEsMy4zNi0xLjMyLDMuMzYuNjF2Mi4wM3MuMDIsMTcwLjQ1LjAyLDE3MC40NWMwLDI0LjkxLTEzLjI4LDQ3Ljk0LTM0Ljg2LDYwLjRsLTk1LjMyLDU1LjAyYy01LjgxLDMuMzUtNS44MSwxMS43MywwLDE1LjFsNDkuODQsMjguNzZjNS40LDMuMTIsMTIuMDUsMy4xMiwxNy40MywwbDExNy4xMS02Ny42YzEwLjc5LTYuMjIsMTcuNDMtMTcuNzMsMTcuNDMtMzAuMTlsLS4wMi05Ny45MWMwLTIuNjgsMi45MS00LjM2LDUuMjMtMy4wMmw2Mi45MSwzNi4zM1oiPjwvcGF0aD4KICA8L2c+Cjwvc3ZnPgo=",
+			"module": "listPayableInvoices",
+			"module_name": "Newbucks",
+			"visible": true,
+			"options": false,
+			"father": "module",
+			"group": "scripts",
+			"linux": true,
+			"windows": true,
+			"mac": true,
+			"docker": true
+		},
+		{
+			"title": {
+				"es": "Marcar factura como pagada",
+				"en": "Mark Invoice as Paid",
+				"pr": "Marcar fatura como paga"
+			},
+			"description": {
+				"es": "Marcar una factura como pagada",
+				"en": "Mark an invoice as paid",
+				"pr": "Marcar uma fatura como paga"
+			},
+			"form": {
+				"css": "modal-lg",
+				"inputs": [
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "00000000-0000-4000-a000-000000000000",
+							"en": "00000000-0000-4000-a000-000000000000",
+							"pr": "00000000-0000-4000-a000-000000000000"
+						},
+						"title": {
+							"es": "ID del tenant",
+							"en": "Tenant ID",
+							"pr": "ID do tenant"
+						},
+						"description": {
+							"es": "El ID del tenant que posee la factura",
+							"en": "The ID of the tenant that owns the invoice",
+							"pr": "O ID do tenant que possui a fatura"
+						},
+						"id": "tenant_id",
+						"css": "col-md-12"
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "ID de la factura",
+							"en": "Invoice ID",
+							"pr": "ID da fatura"
+						},
+						"title": {
+							"es": "ID de la factura",
+							"en": "Invoice ID",
+							"pr": "ID da fatura"
+						},
+						"description": {
+							"es": "El ID de la factura que se marcará como pagada",
+							"en": "The ID of the invoice to mark as paid",
+							"pr": "O ID da fatura a ser marcada como paga"
+						},
+						"id": "invoice_id",
+						"css": "col-md-12"
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "119000.50",
+							"en": "119000.50",
+							"pr": "119000.50"
+						},
+						"title": {
+							"es": "Monto pagado",
+							"en": "Amount paid",
+							"pr": "Valor pago"
+						},
+						"description": {
+							"es": "Monto que se registra como pagado. Si coincide con el total, la factura queda en estado pagada y con saldo 0.",
+							"en": "Amount to register as paid. If it matches the total, the invoice is set as paid with a balance of 0.",
+							"pr": "Valor a registrar como pago. Se coincidir com o total, a fatura fica como paga e com saldo 0."
+						},
+						"id": "amount",
+						"css": "col-md-4"
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "2026-10-30",
+							"en": "2026-10-30",
+							"pr": "2026-10-30"
+						},
+						"title": {
+							"es": "Fecha de pago",
+							"en": "Payment date",
+							"pr": "Data de pagamento"
+						},
+						"description": {
+							"es": "Fecha del pago (AAAA-MM-DD). Si se deja vacío, se usa la fecha actual",
+							"en": "Payment date (YYYY-MM-DD). If left empty, the current date is used",
+							"pr": "Data do pagamento (AAAA-MM-DD). Se vazio, usa a data atual"
+						},
+						"id": "payment_date",
+						"css": "col-md-4",
+						"required": false
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "42",
+							"en": "42",
+							"pr": "42"
+						},
+						"title": {
+							"es": "Método de pago",
+							"en": "Payment method",
+							"pr": "Método de pagamento"
+						},
+						"description": {
+							"es": "Código con el que se pagó la factura (ej: 10 efectivo, 31 transferencia, 42 consignación). Opcional: si lo dejás vacío se usa 42. Reemplaza el método que traía la factura.",
+							"en": "Code of the method used to pay the invoice (e.g. 10 cash, 31 transfer, 42 bank deposit). Optional: if left empty, 42 is used. It replaces the method the invoice came with.",
+							"pr": "Código do método de pagamento (ex: 10 dinheiro, 31 transferência, 42 depósito). Opcional: se vazio, usa 42."
+						},
+						"id": "payment_method",
+						"css": "col-md-4",
+						"required": false
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "30",
+							"en": "30",
+							"pr": "30"
+						},
+						"title": {
+							"es": "Tiempo para conectar (seg):",
+							"en": "Connection timeout (sec):",
+							"pr": "Tempo para conectar (seg):"
+						},
+						"description": {
+							"es": "Segundos máximos para establecer la conexión con Newbucks. Por defecto 30.",
+							"en": "Maximum seconds to establish the connection with Newbucks. Default 30.",
+							"pr": "Segundos máximos para estabelecer a conexão com o Newbucks. Padrão 30."
+						},
+						"id": "connect_timeout",
+						"css": "col-md-6",
+						"required": false
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "300",
+							"en": "300",
+							"pr": "300"
+						},
+						"title": {
+							"es": "Tiempo máximo de respuesta (seg):",
+							"en": "Response timeout (sec):",
+							"pr": "Tempo máximo de resposta (seg):"
+						},
+						"description": {
+							"es": "Segundos máximos de espera de la respuesta. Por defecto 300 (5 min). Si se supera, el comando lanza un error.",
+							"en": "Maximum seconds to wait for the response. Default 300 (5 min). If exceeded, the command raises an error.",
+							"pr": "Segundos máximos de espera da resposta. Padrão 300 (5 min). Se excedido, o comando gera um erro."
+						},
+						"id": "read_timeout",
+						"css": "col-md-6",
+						"required": false
+					},
+					{
+						"type": "input",
+						"placeholder": "result",
+						"title": {
+							"es": "Asignar resultado a variable",
+							"en": "Assign result to variable",
+							"pr": "Atribuir resultado a variável"
+						},
+						"description": {
+							"es": "Variable donde se almacenará el resultado.",
+							"en": "Variable where the result will be stored.",
+							"pr": "Variável onde o resultado será armazenado."
+						},
+						"remove_vars": true,
+						"id": "result",
+						"css": "col-md-12"
+					}
+				]
+			},
+			"video_youtube": "",
+			"icon": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJMYXllcl8xIiBkYXRhLW5hbWU9IkxheWVyIDEiIHZpZXdCb3g9IjI2MCAyMjAgNjUwIDYxMCI+CiAgPGc+CiAgICA8cGF0aCBmaWxsPSIjMzNjYjY2IiBkPSJNMjk4Ljc1LDUzNS45MmwtLjAyLDcyLjY1YzAsMi40OSwxLjMzLDQuNzksMy40OSw2LjA0bDYyLjkxLDM2LjMyYzIuMzIsMS4zNCw1LjIzLS4zNCw1LjIzLTMuMDJ2LTcyLjY1YzAtMi40OS0xLjMzLTQuNzktMy40OS02LjA0bC02Mi45LTM2LjMyYy0yLjMyLTEuMzQtNS4yMy4zMy01LjIzLDMuMDJaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjMzNjYjY2IiBkPSJNODAwLjEsNDExLjg3bC0uMDIsNzIuNjVjMCwyLjQ5LDEuMzMsNC43OSwzLjQ5LDYuMDRsNjIuOTEsMzYuMzJjMi4zMiwxLjM0LDUuMjMtLjM0LDUuMjMtMy4wMnYtNzIuNjVjMC0yLjQ5LTEuMzMtNC43OS0zLjQ5LTYuMDRsLTYyLjktMzYuMzJjLTIuMzItMS4zNC01LjIzLjMzLTUuMjMsMy4wMloiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiMzM2NiNjYiIGQ9Ik0yOTguNzUsNDg0LjI0di03OS43N2MwLTI0LjkxLDEzLjI5LTQ3LjkzLDM0Ljg3LTYwLjM5bDE0NS4xNC04My43OWMyMS41Ny0xMi40NSw0OC4xNS0xMi40NSw2OS43MywwbDExMS4zMyw2NC4yN2MzMC41MiwxNy42MiwzMC41Miw2MS42OCwwLDc5LjNsLTEyOC43Niw3NC4zNGMtMTAuNzksNi4yMy0xNy40MywxNy43NC0xNy40MywzMC4xOXYxODIuNjljMCwyMC4xMy0yMS43OSwzMi43MS0zOS4yMiwyMi42NGgwYy0yMC4wNC0xMS41Ny0zMi4zOS0zMi45Ni0zMi4zOS01Ni4xdi0xNzAuNDVjLS4wMS0yNC45MiwxMy4yOC00Ny45NCwzNC44Ni02MC4zOWw5NS4zMS01NS4wMmM1LjgxLTMuMzUsNS44MS0xMS43NCwwLTE1LjFsLTQ5Ljg0LTI4Ljc3Yy01LjM5LTMuMTEtMTIuMDQtMy4xMS0xNy40MywwbC0xMTcuMTEsNjcuNmMtMTAuNzksNi4yMy0xNy40NCwxNy43NC0xNy40MywzMC4ydjk3LjljLjAxLDIuNjgtMi44OSw0LjM2LTUuMjIsMy4wMmwtNjIuOTEtMzYuMzNjLTIuMTYtMS4yNS0zLjQ5LTMuNTUtMy40OS02LjA0WiI+PC9wYXRoPgogICAgPHBhdGggZmlsbD0iIzMzY2I2NiIgZD0iTTg2OC4yMyw1NjguOTljMi4xNiwxLjI1LDMuNDksMy41NSwzLjQ5LDYuMDR2NzkuNzdjMCwyNC45MS0xMy4yOCw0Ny45NC0zNC44Niw2MC40bC0xNDUuMTQsODMuNzhjLTIxLjU2LDEyLjQ2LTQ4LjE1LDEyLjQ2LTY5LjczLDBsLTgzLjI5LTQ4LjA4Yy0xLjUyLS44OC0xLjc2LTIuOTctLjQ4LTQuMTYsMTQuNzgtMTMuNzEsMjQuMDMtMzMuMjgsMjQuMDMtNTQuOTZ2LTYyLjExYzAtMi40OSwxLjMzLTQuNzksMy40OS02LjA0bDczLjY5LTQyLjU0YzEwLjc5LTYuMjIsMTcuNDMtMTcuNzMsMTcuNDMtMzAuMTl2LTg0LjM2YzAtMi40OSwxLjMzLTQuNzksMy40OS02LjA0bDIzLjY5LTEzLjY4YzE5LjI4LTExLjEyLDMzLjQ5LTI3Ljk3LDQxLjA3LTQ3LjgxLjY5LTEuODEsMy4zNi0xLjMyLDMuMzYuNjF2Mi4wM3MuMDIsMTcwLjQ1LjAyLDE3MC40NWMwLDI0LjkxLTEzLjI4LDQ3Ljk0LTM0Ljg2LDYwLjRsLTk1LjMyLDU1LjAyYy01LjgxLDMuMzUtNS44MSwxMS43MywwLDE1LjFsNDkuODQsMjguNzZjNS40LDMuMTIsMTIuMDUsMy4xMiwxNy40MywwbDExNy4xMS02Ny42YzEwLjc5LTYuMjIsMTcuNDMtMTcuNzMsMTcuNDMtMzAuMTlsLS4wMi05Ny45MWMwLTIuNjgsMi45MS00LjM2LDUuMjMtMy4wMmw2Mi45MSwzNi4zM1oiPjwvcGF0aD4KICA8L2c+Cjwvc3ZnPgo=",
+			"module": "markInvoicePaid",
+			"module_name": "Newbucks",
+			"visible": true,
+			"options": false,
+			"father": "module",
+			"group": "scripts",
+			"linux": true,
+			"windows": true,
+			"mac": true,
+			"docker": true
+		},
+		{
+			"title": {
+				"es": "Resumen y estadísticas",
+				"en": "Summary and statistics",
+				"pr": "Resumo e estatísticas"
+			},
+			"description": {
+				"es": "Obtener el resumen y las estadísticas de facturas de un tenant",
+				"en": "Get the summary and invoice statistics of a tenant",
+				"pr": "Obter o resumo e as estatísticas de faturas de um tenant"
+			},
+			"form": {
+				"css": "modal-lg",
+				"inputs": [
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "00000000-0000-4000-a000-000000000000",
+							"en": "00000000-0000-4000-a000-000000000000",
+							"pr": "00000000-0000-4000-a000-000000000000"
+						},
+						"title": {
+							"es": "ID del tenant",
+							"en": "Tenant ID",
+							"pr": "ID do tenant"
+						},
+						"description": {
+							"es": "El ID del tenant del que se obtiene el resumen",
+							"en": "The ID of the tenant whose summary is retrieved",
+							"pr": "O ID do tenant do qual o resumo é obtido"
+						},
+						"id": "tenant_id",
+						"css": "col-md-6"
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "Período",
+							"en": "Period",
+							"pr": "Período"
+						},
+						"title": {
+							"es": "Período",
+							"en": "Period",
+							"pr": "Período"
+						},
+						"description": {
+							"es": "Período del resumen (opcional)",
+							"en": "Summary period (optional)",
+							"pr": "Período do resumo (opcional)"
+						},
+						"help": {
+							"es": "Opcional. La API usa su período por defecto.",
+							"en": "Optional. The API uses its default period.",
+							"pr": "Opcional. A API usa seu período padrão."
+						},
+						"id": "periodo",
+						"css": "col-md-6",
+						"required": false
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "2026-10-01",
+							"en": "2026-10-01",
+							"pr": "2026-10-01"
+						},
+						"title": {
+							"es": "Fecha de evaluación",
+							"en": "Evaluation date",
+							"pr": "Data de avaliação"
+						},
+						"description": {
+							"es": "Fecha de evaluación, ej: 2026-10-01 (opcional)",
+							"en": "Evaluation date, e.g. 2026-10-01 (optional)",
+							"pr": "Data de avaliação, ex: 2026-10-01 (opcional)"
+						},
+						"help": {
+							"es": "Opcional. Con formato AAAA-MM-DD.",
+							"en": "Optional. In YYYY-MM-DD format.",
+							"pr": "Opcional. No formato AAAA-MM-DD."
+						},
+						"id": "fecha_evaluacion",
+						"css": "col-md-6",
+						"required": false
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "2026-09-01",
+							"en": "2026-09-01",
+							"pr": "2026-09-01"
+						},
+						"title": {
+							"es": "Fecha de comparación",
+							"en": "Comparison date",
+							"pr": "Data de comparação"
+						},
+						"description": {
+							"es": "Fecha de comparación, ej: 2026-09-01 (opcional)",
+							"en": "Comparison date, e.g. 2026-09-01 (optional)",
+							"pr": "Data de comparação, ex: 2026-09-01 (opcional)"
+						},
+						"help": {
+							"es": "Opcional. Fecha con formato AAAA-MM-DD.",
+							"en": "Optional. Date in YYYY-MM-DD format.",
+							"pr": "Opcional. Data no formato AAAA-MM-DD."
+						},
+						"id": "fecha_comparacion",
+						"css": "col-md-6",
+						"required": false
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "30",
+							"en": "30",
+							"pr": "30"
+						},
+						"title": {
+							"es": "Tiempo para conectar (seg):",
+							"en": "Connection timeout (sec):",
+							"pr": "Tempo para conectar (seg):"
+						},
+						"description": {
+							"es": "Segundos máximos para establecer la conexión con Newbucks. Por defecto 30.",
+							"en": "Maximum seconds to establish the connection with Newbucks. Default 30.",
+							"pr": "Segundos máximos para estabelecer a conexão com o Newbucks. Padrão 30."
+						},
+						"id": "connect_timeout",
+						"css": "col-md-6",
+						"required": false
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "60",
+							"en": "60",
+							"pr": "60"
+						},
+						"title": {
+							"es": "Tiempo máximo de respuesta (seg):",
+							"en": "Response timeout (sec):",
+							"pr": "Tempo máximo de resposta (seg):"
+						},
+						"description": {
+							"es": "Segundos máximos de espera de la respuesta. Por defecto 60 (1 min). Si se supera, el comando lanza un error.",
+							"en": "Maximum seconds to wait for the response. Default 60 (1 min). If exceeded, the command raises an error.",
+							"pr": "Segundos máximos de espera da resposta. Padrão 60 (1 min). Se excedido, o comando gera um erro."
+						},
+						"id": "get_read_timeout",
+						"css": "col-md-6",
+						"required": false
+					},
+					{
+						"type": "input",
+						"placeholder": "result",
+						"title": {
+							"es": "Asignar resultado a variable",
+							"en": "Assign result to variable",
+							"pr": "Atribuir resultado a variável"
+						},
+						"description": {
+							"es": "Variable donde se almacenará el resultado.",
+							"en": "Variable where the result will be stored.",
+							"pr": "Variável onde o resultado será armazenado."
+						},
+						"remove_vars": true,
+						"id": "result",
+						"css": "col-md-12"
+					}
+				]
+			},
+			"video_youtube": "",
+			"icon": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJMYXllcl8xIiBkYXRhLW5hbWU9IkxheWVyIDEiIHZpZXdCb3g9IjI2MCAyMjAgNjUwIDYxMCI+CiAgPGc+CiAgICA8cGF0aCBmaWxsPSIjMzNjYjY2IiBkPSJNMjk4Ljc1LDUzNS45MmwtLjAyLDcyLjY1YzAsMi40OSwxLjMzLDQuNzksMy40OSw2LjA0bDYyLjkxLDM2LjMyYzIuMzIsMS4zNCw1LjIzLS4zNCw1LjIzLTMuMDJ2LTcyLjY1YzAtMi40OS0xLjMzLTQuNzktMy40OS02LjA0bC02Mi45LTM2LjMyYy0yLjMyLTEuMzQtNS4yMy4zMy01LjIzLDMuMDJaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjMzNjYjY2IiBkPSJNODAwLjEsNDExLjg3bC0uMDIsNzIuNjVjMCwyLjQ5LDEuMzMsNC43OSwzLjQ5LDYuMDRsNjIuOTEsMzYuMzJjMi4zMiwxLjM0LDUuMjMtLjM0LDUuMjMtMy4wMnYtNzIuNjVjMC0yLjQ5LTEuMzMtNC43OS0zLjQ5LTYuMDRsLTYyLjktMzYuMzJjLTIuMzItMS4zNC01LjIzLjMzLTUuMjMsMy4wMloiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiMzM2NiNjYiIGQ9Ik0yOTguNzUsNDg0LjI0di03OS43N2MwLTI0LjkxLDEzLjI5LTQ3LjkzLDM0Ljg3LTYwLjM5bDE0NS4xNC04My43OWMyMS41Ny0xMi40NSw0OC4xNS0xMi40NSw2OS43MywwbDExMS4zMyw2NC4yN2MzMC41MiwxNy42MiwzMC41Miw2MS42OCwwLDc5LjNsLTEyOC43Niw3NC4zNGMtMTAuNzksNi4yMy0xNy40MywxNy43NC0xNy40MywzMC4xOXYxODIuNjljMCwyMC4xMy0yMS43OSwzMi43MS0zOS4yMiwyMi42NGgwYy0yMC4wNC0xMS41Ny0zMi4zOS0zMi45Ni0zMi4zOS01Ni4xdi0xNzAuNDVjLS4wMS0yNC45MiwxMy4yOC00Ny45NCwzNC44Ni02MC4zOWw5NS4zMS01NS4wMmM1LjgxLTMuMzUsNS44MS0xMS43NCwwLTE1LjFsLTQ5Ljg0LTI4Ljc3Yy01LjM5LTMuMTEtMTIuMDQtMy4xMS0xNy40MywwbC0xMTcuMTEsNjcuNmMtMTAuNzksNi4yMy0xNy40NCwxNy43NC0xNy40MywzMC4ydjk3LjljLjAxLDIuNjgtMi44OSw0LjM2LTUuMjIsMy4wMmwtNjIuOTEtMzYuMzNjLTIuMTYtMS4yNS0zLjQ5LTMuNTUtMy40OS02LjA0WiI+PC9wYXRoPgogICAgPHBhdGggZmlsbD0iIzMzY2I2NiIgZD0iTTg2OC4yMyw1NjguOTljMi4xNiwxLjI1LDMuNDksMy41NSwzLjQ5LDYuMDR2NzkuNzdjMCwyNC45MS0xMy4yOCw0Ny45NC0zNC44Niw2MC40bC0xNDUuMTQsODMuNzhjLTIxLjU2LDEyLjQ2LTQ4LjE1LDEyLjQ2LTY5LjczLDBsLTgzLjI5LTQ4LjA4Yy0xLjUyLS44OC0xLjc2LTIuOTctLjQ4LTQuMTYsMTQuNzgtMTMuNzEsMjQuMDMtMzMuMjgsMjQuMDMtNTQuOTZ2LTYyLjExYzAtMi40OSwxLjMzLTQuNzksMy40OS02LjA0bDczLjY5LTQyLjU0YzEwLjc5LTYuMjIsMTcuNDMtMTcuNzMsMTcuNDMtMzAuMTl2LTg0LjM2YzAtMi40OSwxLjMzLTQuNzksMy40OS02LjA0bDIzLjY5LTEzLjY4YzE5LjI4LTExLjEyLDMzLjQ5LTI3Ljk3LDQxLjA3LTQ3LjgxLjY5LTEuODEsMy4zNi0xLjMyLDMuMzYuNjF2Mi4wM3MuMDIsMTcwLjQ1LjAyLDE3MC40NWMwLDI0LjkxLTEzLjI4LDQ3Ljk0LTM0Ljg2LDYwLjRsLTk1LjMyLDU1LjAyYy01LjgxLDMuMzUtNS44MSwxMS43MywwLDE1LjFsNDkuODQsMjguNzZjNS40LDMuMTIsMTIuMDUsMy4xMiwxNy40MywwbDExNy4xMS02Ny42YzEwLjc5LTYuMjIsMTcuNDMtMTcuNzMsMTcuNDMtMzAuMTlsLS4wMi05Ny45MWMwLTIuNjgsMi45MS00LjM2LDUuMjMtMy4wMmw2Mi45MSwzNi4zM1oiPjwvcGF0aD4KICA8L2c+Cjwvc3ZnPgo=",
+			"module": "getSummary",
+			"module_name": "Newbucks",
+			"visible": true,
+			"options": false,
+			"father": "module",
+			"group": "scripts",
+			"linux": true,
+			"windows": true,
+			"mac": true,
+			"docker": true
+		},
+		{
+			"title": {
+				"es": "Estado de integración ERP",
+				"en": "ERP Integration Status",
+				"pr": "Status de integração ERP"
+			},
+			"description": {
+				"es": "Consultar si un ERP (Siigo, Alegra, World Office o Loggro) está conectado",
+				"en": "Check whether an ERP (Siigo, Alegra, World Office or Loggro) is connected",
+				"pr": "Consultar se um ERP (Siigo, Alegra, World Office ou Loggro) está conectado"
+			},
+			"form": {
+				"css": "modal-lg",
+				"inputs": [
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "00000000-0000-4000-a000-000000000000",
+							"en": "00000000-0000-4000-a000-000000000000",
+							"pr": "00000000-0000-4000-a000-000000000000"
+						},
+						"title": {
+							"es": "ID del tenant",
+							"en": "Tenant ID",
+							"pr": "ID do tenant"
+						},
+						"description": {
+							"es": "El ID del tenant del que se consulta la integración",
+							"en": "The ID of the tenant whose integration is checked",
+							"pr": "O ID do tenant cuja integração é consultada"
+						},
+						"id": "tenant_id",
+						"css": "col-md-8"
+					},
+					{
+						"type": "select",
+						"placeholder": {
+							"es": "Siigo, Alegra, World Office, Loggro",
+							"en": "Siigo, Alegra, World Office, Loggro",
+							"pr": "Siigo, Alegra, World Office, Loggro"
+						},
+						"title": {
+							"es": "ERP",
+							"en": "ERP",
+							"pr": "ERP"
+						},
+						"options": [
+							{
+								"title": "Siigo",
+								"value": "siigo"
+							},
+							{
+								"title": "Alegra",
+								"value": "alegra"
+							},
+							{
+								"title": "World Office",
+								"value": "world-office"
+							},
+							{
+								"title": "Loggro",
+								"value": "loggro"
+							}
+						],
+						"description": {
+							"es": "El ERP cuya conexión se quiere consultar",
+							"en": "The ERP whose connection is to be checked",
+							"pr": "O ERP cuja conexão se deseja consultar"
+						},
+						"id": "erp",
+						"css": "col-md-4"
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "30",
+							"en": "30",
+							"pr": "30"
+						},
+						"title": {
+							"es": "Tiempo para conectar (seg):",
+							"en": "Connection timeout (sec):",
+							"pr": "Tempo para conectar (seg):"
+						},
+						"description": {
+							"es": "Segundos máximos para establecer la conexión con Newbucks. Por defecto 30.",
+							"en": "Maximum seconds to establish the connection with Newbucks. Default 30.",
+							"pr": "Segundos máximos para estabelecer a conexão com o Newbucks. Padrão 30."
+						},
+						"id": "connect_timeout",
+						"css": "col-md-6",
+						"required": false
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "60",
+							"en": "60",
+							"pr": "60"
+						},
+						"title": {
+							"es": "Tiempo máximo de respuesta (seg):",
+							"en": "Response timeout (sec):",
+							"pr": "Tempo máximo de resposta (seg):"
+						},
+						"description": {
+							"es": "Segundos máximos de espera de la respuesta. Por defecto 60 (1 min). Si se supera, el comando lanza un error.",
+							"en": "Maximum seconds to wait for the response. Default 60 (1 min). If exceeded, the command raises an error.",
+							"pr": "Segundos máximos de espera da resposta. Padrão 60 (1 min). Se excedido, o comando gera um erro."
+						},
+						"id": "get_read_timeout",
+						"css": "col-md-6",
+						"required": false
+					},
+					{
+						"type": "input",
+						"placeholder": "result",
+						"title": {
+							"es": "Asignar resultado a variable",
+							"en": "Assign result to variable",
+							"pr": "Atribuir resultado a variável"
+						},
+						"description": {
+							"es": "Variable donde se almacenará el resultado. Ejemplo: {\"connected\":false,\"username\":null}",
+							"en": "Variable where the result will be stored. Example: {\"connected\":false,\"username\":null}",
+							"pr": "Variável onde o resultado será armazenado. Exemplo: {\"connected\":false,\"username\":null}"
+						},
+						"remove_vars": true,
+						"id": "result",
+						"css": "col-md-12"
+					}
+				]
+			},
+			"video_youtube": "",
+			"icon": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJMYXllcl8xIiBkYXRhLW5hbWU9IkxheWVyIDEiIHZpZXdCb3g9IjI2MCAyMjAgNjUwIDYxMCI+CiAgPGc+CiAgICA8cGF0aCBmaWxsPSIjMzNjYjY2IiBkPSJNMjk4Ljc1LDUzNS45MmwtLjAyLDcyLjY1YzAsMi40OSwxLjMzLDQuNzksMy40OSw2LjA0bDYyLjkxLDM2LjMyYzIuMzIsMS4zNCw1LjIzLS4zNCw1LjIzLTMuMDJ2LTcyLjY1YzAtMi40OS0xLjMzLTQuNzktMy40OS02LjA0bC02Mi45LTM2LjMyYy0yLjMyLTEuMzQtNS4yMy4zMy01LjIzLDMuMDJaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjMzNjYjY2IiBkPSJNODAwLjEsNDExLjg3bC0uMDIsNzIuNjVjMCwyLjQ5LDEuMzMsNC43OSwzLjQ5LDYuMDRsNjIuOTEsMzYuMzJjMi4zMiwxLjM0LDUuMjMtLjM0LDUuMjMtMy4wMnYtNzIuNjVjMC0yLjQ5LTEuMzMtNC43OS0zLjQ5LTYuMDRsLTYyLjktMzYuMzJjLTIuMzItMS4zNC01LjIzLjMzLTUuMjMsMy4wMloiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiMzM2NiNjYiIGQ9Ik0yOTguNzUsNDg0LjI0di03OS43N2MwLTI0LjkxLDEzLjI5LTQ3LjkzLDM0Ljg3LTYwLjM5bDE0NS4xNC04My43OWMyMS41Ny0xMi40NSw0OC4xNS0xMi40NSw2OS43MywwbDExMS4zMyw2NC4yN2MzMC41MiwxNy42MiwzMC41Miw2MS42OCwwLDc5LjNsLTEyOC43Niw3NC4zNGMtMTAuNzksNi4yMy0xNy40MywxNy43NC0xNy40MywzMC4xOXYxODIuNjljMCwyMC4xMy0yMS43OSwzMi43MS0zOS4yMiwyMi42NGgwYy0yMC4wNC0xMS41Ny0zMi4zOS0zMi45Ni0zMi4zOS01Ni4xdi0xNzAuNDVjLS4wMS0yNC45MiwxMy4yOC00Ny45NCwzNC44Ni02MC4zOWw5NS4zMS01NS4wMmM1LjgxLTMuMzUsNS44MS0xMS43NCwwLTE1LjFsLTQ5Ljg0LTI4Ljc3Yy01LjM5LTMuMTEtMTIuMDQtMy4xMS0xNy40MywwbC0xMTcuMTEsNjcuNmMtMTAuNzksNi4yMy0xNy40NCwxNy43NC0xNy40MywzMC4ydjk3LjljLjAxLDIuNjgtMi44OSw0LjM2LTUuMjIsMy4wMmwtNjIuOTEtMzYuMzNjLTIuMTYtMS4yNS0zLjQ5LTMuNTUtMy40OS02LjA0WiI+PC9wYXRoPgogICAgPHBhdGggZmlsbD0iIzMzY2I2NiIgZD0iTTg2OC4yMyw1NjguOTljMi4xNiwxLjI1LDMuNDksMy41NSwzLjQ5LDYuMDR2NzkuNzdjMCwyNC45MS0xMy4yOCw0Ny45NC0zNC44Niw2MC40bC0xNDUuMTQsODMuNzhjLTIxLjU2LDEyLjQ2LTQ4LjE1LDEyLjQ2LTY5LjczLDBsLTgzLjI5LTQ4LjA4Yy0xLjUyLS44OC0xLjc2LTIuOTctLjQ4LTQuMTYsMTQuNzgtMTMuNzEsMjQuMDMtMzMuMjgsMjQuMDMtNTQuOTZ2LTYyLjExYzAtMi40OSwxLjMzLTQuNzksMy40OS02LjA0bDczLjY5LTQyLjU0YzEwLjc5LTYuMjIsMTcuNDMtMTcuNzMsMTcuNDMtMzAuMTl2LTg0LjM2YzAtMi40OSwxLjMzLTQuNzksMy40OS02LjA0bDIzLjY5LTEzLjY4YzE5LjI4LTExLjEyLDMzLjQ5LTI3Ljk3LDQxLjA3LTQ3LjgxLjY5LTEuODEsMy4zNi0xLjMyLDMuMzYuNjF2Mi4wM3MuMDIsMTcwLjQ1LjAyLDE3MC40NWMwLDI0LjkxLTEzLjI4LDQ3Ljk0LTM0Ljg2LDYwLjRsLTk1LjMyLDU1LjAyYy01LjgxLDMuMzUtNS44MSwxMS43MywwLDE1LjFsNDkuODQsMjguNzZjNS40LDMuMTIsMTIuMDUsMy4xMiwxNy40MywwbDExNy4xMS02Ny42YzEwLjc5LTYuMjIsMTcuNDMtMTcuNzMsMTcuNDMtMzAuMTlsLS4wMi05Ny45MWMwLTIuNjgsMi45MS00LjM2LDUuMjMtMy4wMmw2Mi45MSwzNi4zM1oiPjwvcGF0aD4KICA8L2c+Cjwvc3ZnPgo=",
+			"module": "getIntegrationStatus",
+			"module_name": "Newbucks",
+			"visible": true,
+			"options": false,
+			"father": "module",
+			"group": "scripts",
+			"linux": true,
+			"windows": true,
+			"mac": true,
+			"docker": true
+		},
+		{
+			"title": {
+				"es": "Petición personalizada",
+				"en": "Custom Request",
+				"pr": "Requisição personalizada"
+			},
+			"description": {
+				"es": "Llamar a cualquier endpoint de la API de Newbucks",
+				"en": "Call any endpoint of the Newbucks API",
+				"pr": "Chamar qualquer endpoint da API do Newbucks"
+			},
+			"form": {
+				"css": "modal-lg",
+				"inputs": [
+					{
+						"type": "select",
+						"placeholder": {
+							"es": "GET, POST, PUT, PATCH, DELETE",
+							"en": "GET, POST, PUT, PATCH, DELETE",
+							"pr": "GET, POST, PUT, PATCH, DELETE"
+						},
+						"title": {
+							"es": "Método",
+							"en": "Method",
+							"pr": "Método"
+						},
+						"options": [
+							{
+								"title": "GET",
+								"value": "GET"
+							},
+							{
+								"title": "POST",
+								"value": "POST"
+							},
+							{
+								"title": "PUT",
+								"value": "PUT"
+							},
+							{
+								"title": "PATCH",
+								"value": "PATCH"
+							},
+							{
+								"title": "DELETE",
+								"value": "DELETE"
+							}
+						],
+						"description": {
+							"es": "Método HTTP de la petición",
+							"en": "HTTP method of the request",
+							"pr": "Método HTTP da requisição"
+						},
+						"id": "method",
+						"css": "col-md-4"
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "00000000-0000-4000-a000-000000000000",
+							"en": "00000000-0000-4000-a000-000000000000",
+							"pr": "00000000-0000-4000-a000-000000000000"
+						},
+						"title": {
+							"es": "ID del tenant",
+							"en": "Tenant ID",
+							"pr": "ID do tenant"
+						},
+						"description": {
+							"es": "ID del tenant (opcional)",
+							"en": "Tenant ID (optional)",
+							"pr": "ID do tenant (opcional)"
+						},
+						"id": "tenant_id",
+						"css": "col-md-8",
+						"required": false
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "/invoices/stats",
+							"en": "/invoices/stats",
+							"pr": "/invoices/stats"
+						},
+						"title": {
+							"es": "Ruta",
+							"en": "Route",
+							"pr": "Rota"
+						},
+						"description": {
+							"es": "Ruta del endpoint, sin la URL base",
+							"en": "Endpoint route, without the base URL",
+							"pr": "Rota do endpoint, sem a URL base"
+						},
+						"help": {
+							"es": "Ej: /invoices/stats o /integrations/siigo/status.",
+							"en": "E.g. /invoices/stats or /integrations/siigo/status.",
+							"pr": "Ex: /invoices/stats ou /integrations/siigo/status."
+						},
+						"id": "route",
+						"css": "col-md-12"
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "{\"include_paid\":\"true\"}",
+							"en": "{\"include_paid\":\"true\"}",
+							"pr": "{\"include_paid\":\"true\"}"
+						},
+						"title": {
+							"es": "Query",
+							"en": "Query",
+							"pr": "Query"
+						},
+						"description": {
+							"es": "Parámetros extra de la URL en formato JSON (opcional)",
+							"en": "Extra URL parameters in JSON format (optional)",
+							"pr": "Parâmetros extras da URL em formato JSON (opcional)"
+						},
+						"help": {
+							"es": "Ej: {\"include_paid\":\"true\"}.",
+							"en": "E.g. {\"include_paid\":\"true\"}.",
+							"pr": "Ex: {\"include_paid\":\"true\"}."
+						},
+						"id": "query",
+						"css": "col-md-6",
+						"required": false
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "{\"amount\":119000}",
+							"en": "{\"amount\":119000}",
+							"pr": "{\"amount\":119000}"
+						},
+						"title": {
+							"es": "Body",
+							"en": "Body",
+							"pr": "Body"
+						},
+						"description": {
+							"es": "Datos a enviar en formato JSON (opcional, no aplica a GET)",
+							"en": "Data to send in JSON format (optional, not used with GET)",
+							"pr": "Dados a enviar em formato JSON (opcional, não usado com GET)"
+						},
+						"help": {
+							"es": "Ej: {\"amount\":119000}. Solo se usa con POST, PUT y PATCH.",
+							"en": "E.g. {\"amount\":119000}. Only used with POST, PUT and PATCH.",
+							"pr": "Ex: {\"amount\":119000}. Usado apenas com POST, PUT e PATCH."
+						},
+						"id": "body",
+						"css": "col-md-6",
+						"required": false
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "30",
+							"en": "30",
+							"pr": "30"
+						},
+						"title": {
+							"es": "Tiempo para conectar (seg):",
+							"en": "Connection timeout (sec):",
+							"pr": "Tempo para conectar (seg):"
+						},
+						"description": {
+							"es": "Segundos máximos para establecer la conexión con Newbucks. Por defecto 30.",
+							"en": "Maximum seconds to establish the connection with Newbucks. Default 30.",
+							"pr": "Segundos máximos para estabelecer a conexão com o Newbucks. Padrão 30."
+						},
+						"id": "connect_timeout",
+						"css": "col-md-6",
+						"required": false
+					},
+					{
+						"type": "input",
+						"placeholder": {
+							"es": "300",
+							"en": "300",
+							"pr": "300"
+						},
+						"title": {
+							"es": "Tiempo máximo de respuesta (seg):",
+							"en": "Response timeout (sec):",
+							"pr": "Tempo máximo de resposta (seg):"
+						},
+						"description": {
+							"es": "Segundos máximos de espera de la respuesta. Por defecto 60 para GET y 300 para otros métodos. Si se supera, el comando lanza un error.",
+							"en": "Maximum seconds to wait for the response. Default 60 for GET and 300 for other methods. If exceeded, the command raises an error.",
+							"pr": "Segundos máximos de espera da resposta. Padrão 60 para GET e 300 para outros métodos. Se excedido, o comando gera um erro."
+						},
+						"id": "read_timeout",
+						"css": "col-md-6",
+						"required": false
+					},
+					{
+						"type": "input",
+						"placeholder": "result",
+						"title": {
+							"es": "Asignar resultado a variable",
+							"en": "Assign result to variable",
+							"pr": "Atribuir resultado a variável"
+						},
+						"description": {
+							"es": "Variable donde se almacenará la respuesta de la API",
+							"en": "Variable where the API response will be stored",
+							"pr": "Variável onde a resposta da API será armazenada"
+						},
+						"remove_vars": true,
+						"id": "result",
+						"css": "col-md-12"
+					}
+				]
+			},
+			"video_youtube": "",
+			"icon": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJMYXllcl8xIiBkYXRhLW5hbWU9IkxheWVyIDEiIHZpZXdCb3g9IjI2MCAyMjAgNjUwIDYxMCI+CiAgPGc+CiAgICA8cGF0aCBmaWxsPSIjMzNjYjY2IiBkPSJNMjk4Ljc1LDUzNS45MmwtLjAyLDcyLjY1YzAsMi40OSwxLjMzLDQuNzksMy40OSw2LjA0bDYyLjkxLDM2LjMyYzIuMzIsMS4zNCw1LjIzLS4zNCw1LjIzLTMuMDJ2LTcyLjY1YzAtMi40OS0xLjMzLTQuNzktMy40OS02LjA0bC02Mi45LTM2LjMyYy0yLjMyLTEuMzQtNS4yMy4zMy01LjIzLDMuMDJaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjMzNjYjY2IiBkPSJNODAwLjEsNDExLjg3bC0uMDIsNzIuNjVjMCwyLjQ5LDEuMzMsNC43OSwzLjQ5LDYuMDRsNjIuOTEsMzYuMzJjMi4zMiwxLjM0LDUuMjMtLjM0LDUuMjMtMy4wMnYtNzIuNjVjMC0yLjQ5LTEuMzMtNC43OS0zLjQ5LTYuMDRsLTYyLjktMzYuMzJjLTIuMzItMS4zNC01LjIzLjMzLTUuMjMsMy4wMloiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiMzM2NiNjYiIGQ9Ik0yOTguNzUsNDg0LjI0di03OS43N2MwLTI0LjkxLDEzLjI5LTQ3LjkzLDM0Ljg3LTYwLjM5bDE0NS4xNC04My43OWMyMS41Ny0xMi40NSw0OC4xNS0xMi40NSw2OS43MywwbDExMS4zMyw2NC4yN2MzMC41MiwxNy42MiwzMC41Miw2MS42OCwwLDc5LjNsLTEyOC43Niw3NC4zNGMtMTAuNzksNi4yMy0xNy40MywxNy43NC0xNy40MywzMC4xOXYxODIuNjljMCwyMC4xMy0yMS43OSwzMi43MS0zOS4yMiwyMi42NGgwYy0yMC4wNC0xMS41Ny0zMi4zOS0zMi45Ni0zMi4zOS01Ni4xdi0xNzAuNDVjLS4wMS0yNC45MiwxMy4yOC00Ny45NCwzNC44Ni02MC4zOWw5NS4zMS01NS4wMmM1LjgxLTMuMzUsNS44MS0xMS43NCwwLTE1LjFsLTQ5Ljg0LTI4Ljc3Yy01LjM5LTMuMTEtMTIuMDQtMy4xMS0xNy40MywwbC0xMTcuMTEsNjcuNmMtMTAuNzksNi4yMy0xNy40NCwxNy43NC0xNy40MywzMC4ydjk3LjljLjAxLDIuNjgtMi44OSw0LjM2LTUuMjIsMy4wMmwtNjIuOTEtMzYuMzNjLTIuMTYtMS4yNS0zLjQ5LTMuNTUtMy40OS02LjA0WiI+PC9wYXRoPgogICAgPHBhdGggZmlsbD0iIzMzY2I2NiIgZD0iTTg2OC4yMyw1NjguOTljMi4xNiwxLjI1LDMuNDksMy41NSwzLjQ5LDYuMDR2NzkuNzdjMCwyNC45MS0xMy4yOCw0Ny45NC0zNC44Niw2MC40bC0xNDUuMTQsODMuNzhjLTIxLjU2LDEyLjQ2LTQ4LjE1LDEyLjQ2LTY5LjczLDBsLTgzLjI5LTQ4LjA4Yy0xLjUyLS44OC0xLjc2LTIuOTctLjQ4LTQuMTYsMTQuNzgtMTMuNzEsMjQuMDMtMzMuMjgsMjQuMDMtNTQuOTZ2LTYyLjExYzAtMi40OSwxLjMzLTQuNzksMy40OS02LjA0bDczLjY5LTQyLjU0YzEwLjc5LTYuMjIsMTcuNDMtMTcuNzMsMTcuNDMtMzAuMTl2LTg0LjM2YzAtMi40OSwxLjMzLTQuNzksMy40OS02LjA0bDIzLjY5LTEzLjY4YzE5LjI4LTExLjEyLDMzLjQ5LTI3Ljk3LDQxLjA3LTQ3LjgxLjY5LTEuODEsMy4zNi0xLjMyLDMuMzYuNjF2Mi4wM3MuMDIsMTcwLjQ1LjAyLDE3MC40NWMwLDI0LjkxLTEzLjI4LDQ3Ljk0LTM0Ljg2LDYwLjRsLTk1LjMyLDU1LjAyYy01LjgxLDMuMzUtNS44MSwxMS43MywwLDE1LjFsNDkuODQsMjguNzZjNS40LDMuMTIsMTIuMDUsMy4xMiwxNy40MywwbDExNy4xMS02Ny42YzEwLjc5LTYuMjIsMTcuNDMtMTcuNzMsMTcuNDMtMzAuMTlsLS4wMi05Ny45MWMwLTIuNjgsMi45MS00LjM2LDUuMjMtMy4wMmw2Mi45MSwzNi4zM1oiPjwvcGF0aD4KICA8L2c+Cjwvc3ZnPgo=",
+			"module": "customRequest",
+			"module_name": "Newbucks",
+			"visible": true,
+			"options": false,
+			"father": "module",
+			"group": "scripts",
+			"linux": true,
+			"windows": true,
+			"mac": true,
+			"docker": true
+		}
+	]
+}
