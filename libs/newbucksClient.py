@@ -200,11 +200,11 @@ class NewbucksClient:
             )
 
         try:
-            res = self._handle_response(res) or {"status": "uploaded"}
+            data = self._handle_response(res)
         except ValueError:
-            res = {"status": "uploaded"}
+            return {"status": "uploaded", "response": res.text}
 
-        return res
+        return data if res.text else {"status": "uploaded"}
 
 
     def get_invoice(self, tenant_id, invoice_id, timeout=GET_TIMEOUT):
@@ -272,11 +272,11 @@ class NewbucksClient:
         )
 
         try:
-            res = self._handle_response(res) or {"status": "paid"}
+            data = self._handle_response(res)
         except ValueError:
-            res = {"status": "paid"}
+            return {"status": "paid", "response": res.text}
 
-        return res
+        return data if res.text else {"status": "paid"}
     
     def get_summary(
         self,
@@ -376,8 +376,8 @@ class NewbucksClient:
         res = request(method, f"{self.base_url}{route}", **kwargs)
 
         try:
-            res = self._handle_response(res) or {"status": f"{res.status_code}"}
+            data = self._handle_response(res)
         except ValueError:
-            res = {"status": f"{res.status_code}"}
+            return {"status": f"{res.status_code}", "response": res.text}
 
-        return res
+        return data if res.text else {"status": f"{res.status_code}"}

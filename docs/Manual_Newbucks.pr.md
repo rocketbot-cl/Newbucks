@@ -8,7 +8,7 @@ Gerencie faturas eletrônicas, fornecedores e pagamentos, e sincronize com a DIA
 
 *Read this in other languages: [English](Manual_Newbucks.md), [Português](Manual_Newbucks.pr.md), [Español](Manual_Newbucks.es.md)*
   
-![banner](imgs/Banner_Newbucks.png o jpg)
+![banner](imgs/banner-newbucks.png)
 ## Como instalar este módulo
   
 Para instalar o módulo no Rocketbot Studio, pode ser feito de duas formas:

@@ -8,7 +8,7 @@ Manage electronic invoices, suppliers and payments, and sync with the DIAN from 
 
 *Read this in other languages: [English](Manual_Newbucks.md), [Português](Manual_Newbucks.pr.md), [Español](Manual_Newbucks.es.md)*
   
-![banner](imgs/Banner_Newbucks.png o jpg)
+![banner](imgs/banner-newbucks.png)
 ## How to install this module
   
 To install the module in Rocketbot Studio, it can be done in two ways:

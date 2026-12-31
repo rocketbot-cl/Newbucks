@@ -8,7 +8,7 @@ Gestiona facturas electrónicas, proveedores y pagos, y sincronizá con la DIAN 
 
 *Read this in other languages: [English](Manual_Newbucks.md), [Português](Manual_Newbucks.pr.md), [Español](Manual_Newbucks.es.md)*
   
-![banner](imgs/Banner_Newbucks.png o jpg)
+![banner](imgs/banner-newbucks.png)
 ## Como instalar este módulo
   
 Para instalar el módulo en Rocketbot Studio, se puede hacer de dos formas:

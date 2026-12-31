@@ -1144,9 +1144,9 @@
 					{
 						"type": "input",
 						"placeholder": {
-							"es": "Período",
-							"en": "Period",
-							"pr": "Período"
+							"es": "2026-12",
+							"en": "2026-12",
+							"pr": "2026-12"
 						},
 						"title": {
 							"es": "Período",
@@ -1154,14 +1154,9 @@
 							"pr": "Período"
 						},
 						"description": {
-							"es": "Período del resumen (opcional)",
-							"en": "Summary period (optional)",
-							"pr": "Período do resumo (opcional)"
-						},
-						"help": {
-							"es": "Opcional. La API usa su período por defecto.",
-							"en": "Optional. The API uses its default period.",
-							"pr": "Opcional. A API usa seu período padrão."
+							"es": "Período del resumen (opcional). El formato es AAAA-MM-DD. Solamente ingresar el año o el año y mes si se busca obtener el resumen de dicho periodo.",
+							"en": "Summary period (optional). The format is YYYY-MM-DD. Only enter the year or the year and month if you want to get the summary for that period.",
+							"pr": "Período do resumo (opcional). O formato é AAAA-MM-DD. Somente insira o ano ou o ano e o mês se quiser obter o resumo desse período."
 						},
 						"id": "periodo",
 						"css": "col-md-6",
@@ -1180,14 +1175,9 @@
 							"pr": "Data de avaliação"
 						},
 						"description": {
-							"es": "Fecha de evaluación, ej: 2026-10-01 (opcional)",
-							"en": "Evaluation date, e.g. 2026-10-01 (optional)",
-							"pr": "Data de avaliação, ex: 2026-10-01 (opcional)"
-						},
-						"help": {
-							"es": "Opcional. Con formato AAAA-MM-DD.",
-							"en": "Optional. In YYYY-MM-DD format.",
-							"pr": "Opcional. No formato AAAA-MM-DD."
+							"es": "Fecha de evaluación con formato AAAA-MM-DD (opcional)",
+							"en": "Evaluation date in YYYY-MM-DD format (optional)",
+							"pr": "Data de avaliação no formato AAAA-MM-DD (opcional)"
 						},
 						"id": "fecha_evaluacion",
 						"css": "col-md-6",
@@ -1206,14 +1196,9 @@
 							"pr": "Data de comparação"
 						},
 						"description": {
-							"es": "Fecha de comparación, ej: 2026-09-01 (opcional)",
-							"en": "Comparison date, e.g. 2026-09-01 (optional)",
-							"pr": "Data de comparação, ex: 2026-09-01 (opcional)"
-						},
-						"help": {
-							"es": "Opcional. Fecha con formato AAAA-MM-DD.",
-							"en": "Optional. Date in YYYY-MM-DD format.",
-							"pr": "Opcional. Data no formato AAAA-MM-DD."
+							"es": "Fecha de comparación con formato AAAA-MM-DD (opcional)",
+							"en": "Comparison date in YYYY-MM-DD format (optional)",
+							"pr": "Data de comparação no formato AAAA-MM-DD (opcional)"
 						},
 						"id": "fecha_comparacion",
 						"css": "col-md-6",

@@ -93,6 +93,10 @@ try:
             raise e
 
     if module != "connectToNewbucks" and mod_newbucks is None:
+        result = GetParams("result")
+        if result:
+            SetVar(result, False)
+            
         raise Exception("Please connect to Newbucks before using this module")
 
     if module == "listInvoices":
